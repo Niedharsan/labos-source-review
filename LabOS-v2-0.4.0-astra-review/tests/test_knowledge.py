@@ -76,10 +76,17 @@ class KnowledgeTests(unittest.TestCase):
                 base.validate()
 
     def test_one_file_adds_method_and_updates_require_reload(self):
-        example = Path(__file__).parents[1] / 'examples/knowledge/new-method/SKILL.md'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp,'SKILL.md')
-            path.write_bytes(example.read_bytes())
+            path.write_text(
+                '+++\n'
+                'id = "skill.custom-assembly-reference"\n'
+                'title = "Custom assembly"\n'
+                'tags = ["assembly"]\n'
+                'sources = ["local:test"]\n'
+                'method_id = "custom-assembly-reference"\n'
+                '+++\nInitial evidence.\n'
+            )
             resource = supplemental_resources(tmp)[0]
             catalog = Catalog([*self.base.resources(),resource])
             self.assertEqual(len(catalog.resources),982)

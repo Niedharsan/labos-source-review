@@ -10,7 +10,7 @@ The CSV is an event summary derived from trace.json. Each model row gives provid
 
 [Application source](LabOS-v2-0.4.0-astra-review/src/labos/) · [Tool implementations](LabOS-v2-0.4.0-astra-review/src/labos/toolbox/) · [Benchmark scripts](LabOS-v2-0.4.0-astra-review/scripts/)
 
-The runtime loads the following 48 references. The example under `examples/knowledge/new-method` is a template for testing user-supplied skills.
+The runtime loads the following 48 references.
 
 ### 36 method references
 
