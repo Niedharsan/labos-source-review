@@ -1,0 +1,5 @@
+biopython==1.87
+pydna==5.5.16
+primer3-py==2.3.0
+jsonschema>=4.25,<5
+beautifulsoup4>=4.13,<5

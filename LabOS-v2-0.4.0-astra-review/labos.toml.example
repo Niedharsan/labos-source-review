@@ -1,0 +1,15 @@
+[inference]
+provider = "hermes_cli"
+model = "gpt-6.3-astra"
+hermes_cli_path = "~/.local/bin/hermes"
+bridge_path = "integrations/hermes/crispr_agents/hermes_single_call_bridge.py"
+timeout_seconds = 180
+max_output_tokens = 8192
+egress_allowed_classes = "external_action"
+egress_allowed_hosts = ""
+
+[library]
+# Set LABOS_LIBRARY_DATABASE_URL in your environment to use a read-only inventory.
+# external_plasmid_catalog = ".labos/external_plasmid_catalog.sqlite3"
+# molecular_library = ".labos/molecular_library.sqlite3"
+# plannotate_adapter = "/path/to/your/adapter"

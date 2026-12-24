@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "analyze_sequence",
+    "kind": "tool",
+    "description": "Sequence length, base counts, GC, reverse complement and exact identity",
+    "source": "local:labos.toolbox.sequence.analyze_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "extract_sequence",
+    "kind": "tool",
+    "description": "Extract exact 0-based half-open unwrapped interval on supplied strand; never clip boundaries",
+    "source": "local:labos.toolbox.sequence.extract_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "strand": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "start",
+        "end",
+        "topology",
+        "strand"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "junction_window",
+    "kind": "tool",
+    "description": "Extract an explicitly supplied junction boundary and flanks with exact strand/circular coordinates; no biological validation inferred",
+    "source": "local:labos.toolbox.sequence.junction_window",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "boundary": {
+          "type": "integer"
+        },
+        "left_bases": {
+          "type": "integer"
+        },
+        "right_bases": {
+          "type": "integer"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "strand": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "boundary",
+        "left_bases",
+        "right_bases",
+        "topology",
+        "strand"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "map_crispr_pam",
+    "kind": "tool",
+    "description": "Map all local protospacer/PAM geometries with explicit length, PAM side and cut offset; no guide selection, ranking or off-target claim",
+    "source": "local:labos.toolbox.crispr.map_crispr_pam",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "pam": {
+          "type": "string"
+        },
+        "guide_length": {
+          "type": "integer"
+        },
+        "pam_side": {
+          "type": "string"
+        },
+        "cut_offset": {
+          "type": "integer"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "max_results": {
+          "type": "integer",
+          "default": 1000
+        }
+      },
+      "required": [
+        "sequence",
+        "pam",
+        "guide_length",
+        "pam_side",
+        "cut_offset",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "find_motif",
+    "kind": "tool",
+    "description": "Map exact/IUPAC motifs and unresolved substrate matches",
+    "source": "local:labos.toolbox.sequence.find_motif",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "motif": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "both_strands": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sequence",
+        "motif",
+        "topology",
+        "both_strands"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "translate",
+    "kind": "tool",
+    "description": "Translate supplied frame, strand and genetic code; report residual bases and stops",
+    "source": "local:labos.toolbox.sequence.translate",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "integer"
+        },
+        "strand": {
+          "type": "string"
+        },
+        "table": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence",
+        "frame",
+        "strand",
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "scan_orfs",
+    "kind": "tool",
+    "description": "Enumerate complete ORFs using explicitly supplied start/stop codons and code table",
+    "source": "local:labos.toolbox.sequence.scan_orfs",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "table": {
+          "type": "integer"
+        },
+        "minimum_aa": {
+          "type": "integer"
+        },
+        "start_codons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stop_codons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "table",
+        "minimum_aa",
+        "start_codons",
+        "stop_codons",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "align_sequences",
+    "kind": "tool",
+    "description": "Pairwise alignment with supplied mode and scores; alternatives remain visible",
+    "source": "local:labos.toolbox.sequence.align_sequences",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "match_score": {
+          "type": "number"
+        },
+        "mismatch_score": {
+          "type": "number"
+        },
+        "open_gap_score": {
+          "type": "number"
+        },
+        "extend_gap_score": {
+          "type": "number"
+        },
+        "max_alignments": {
+          "type": "integer",
+          "default": 5
+        }
+      },
+      "required": [
+        "target",
+        "query",
+        "mode",
+        "match_score",
+        "mismatch_score",
+        "open_gap_score",
+        "extend_gap_score"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "compare_sequences",
+    "kind": "tool",
+    "description": "Compare exact construct identity with explicit topology and strand-equivalence rules",
+    "source": "local:labos.toolbox.sequence.compare_sequences",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "reverse_complement_equivalent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "candidate",
+        "expected",
+        "topology",
+        "reverse_complement_equivalent"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "parse_sequence_document",
+    "kind": "tool",
+    "description": "Parse supplied FASTA or GenBank document, retaining feature qualifiers and coordinates",
+    "source": "local:labos.toolbox.sequence.parse_document",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "annotate_features",
+    "kind": "tool",
+    "description": "Inspect supplied feature coordinates and exact strand-oriented sequences; no biological features inferred",
+    "source": "local:labos.toolbox.sequence.annotate_features",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "features",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "export_sequence",
+    "kind": "tool",
+    "description": "Export exact sequence and supplied features to FASTA or GenBank text",
+    "source": "local:labos.toolbox.sequence.export_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "features": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sequence",
+        "format",
+        "name",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "restriction_map",
+    "kind": "tool",
+    "description": "Map supplied enzymes with exact strand cut coordinates and overhangs; no enzyme suitability decision",
+    "source": "local:labos.toolbox.molecular.restriction_map",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "enzymes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "enzymes",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "digest",
+    "kind": "tool",
+    "description": "Simulate supplied restriction digest and return all native duplex fragments and end geometry",
+    "source": "local:labos.toolbox.molecular.digest",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "string"
+        },
+        "enzymes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "enzymes",
+        "topology"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "ligate",
+    "kind": "tool",
+    "description": "Enumerate ligations of supplied duplexes under explicit blunt/partial-overlap/topology options",
+    "source": "local:labos.toolbox.molecular.ligate",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "molecules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sequence": {
+                    "type": "string"
+                  },
+                  "circular": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "sequence",
+                  "circular"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "watson": {
+                    "type": "string"
+                  },
+                  "crick": {
+                    "type": "string"
+                  },
+                  "ovhg": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "watson",
+                  "crick",
+                  "ovhg"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "allow_blunt": {
+          "type": "boolean"
+        },
+        "allow_partial_overlap": {
+          "type": "boolean"
+        },
+        "circular_only": {
+          "type": "boolean"
+        },
+        "max_products": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "molecules",
+        "allow_blunt",
+        "allow_partial_overlap",
+        "circular_only",
+        "max_products"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "restriction_ligation",
+    "kind": "tool",
+    "description": "Enumerate products of a supplied enzyme/duplex restriction-ligation operation",
+    "source": "local:labos.toolbox.molecular.restriction_ligation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "molecules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sequence": {
+                    "type": "string"
+                  },
+                  "circular": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "sequence",
+                  "circular"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "watson": {
+                    "type": "string"
+                  },
+                  "crick": {
+                    "type": "string"
+                  },
+                  "ovhg": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "watson",
+                  "crick",
+                  "ovhg"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "enzymes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allow_blunt": {
+          "type": "boolean"
+        },
+        "circular_only": {
+          "type": "boolean"
+        },
+        "max_products": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "molecules",
+        "enzymes",
+        "allow_blunt",
+        "circular_only",
+        "max_products"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "golden_gate",
+    "kind": "tool",
+    "description": "Simulate supplied Type IIS restriction-ligation substrates and enzymes, preserving byproducts and sites",
+    "source": "local:labos.toolbox.molecular.golden_gate",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "molecules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sequence": {
+                    "type": "string"
+                  },
+                  "circular": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "sequence",
+                  "circular"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "watson": {
+                    "type": "string"
+                  },
+                  "crick": {
+                    "type": "string"
+                  },
+                  "ovhg": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "watson",
+                  "crick",
+                  "ovhg"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "enzymes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "circular_only": {
+          "type": "boolean"
+        },
+        "max_products": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "molecules",
+        "enzymes",
+        "circular_only",
+        "max_products"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "gateway",
+    "kind": "tool",
+    "description": "Enumerate native Gateway BP/LR products with explicit greedy/multisite/topology options",
+    "source": "local:labos.toolbox.molecular.gateway",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "molecules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sequence": {
+                    "type": "string"
+                  },
+                  "circular": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "sequence",
+                  "circular"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "watson": {
+                    "type": "string"
+                  },
+                  "crick": {
+                    "type": "string"
+                  },
+                  "ovhg": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "watson",
+                  "crick",
+                  "ovhg"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "reaction_type": {
+          "type": "string"
+        },
+        "greedy": {
+          "type": "boolean"
+        },
+        "multi_site_only": {
+          "type": "boolean"
+        },
+        "circular_only": {
+          "type": "boolean"
+        },
+        "max_products": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "molecules",
+        "reaction_type",
+        "greedy",
+        "multi_site_only",
+        "circular_only",
+        "max_products"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "overlap_assembly",
+    "kind": "tool",
+    "description": "Construct supplied ordered fragments with exact explicit overlaps; never resize overlaps",
+    "source": "local:labos.toolbox.molecular.overlap_assembly",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "fragments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overlaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "circular": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fragments",
+        "overlaps",
+        "circular"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "simulate_pcr",
+    "kind": "tool",
+    "description": "Enumerate exact-match PCR products using explicitly supplied annealing sequences, tails and topology",
+    "source": "local:labos.toolbox.molecular.simulate_pcr",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string"
+        },
+        "forward_annealing": {
+          "type": "string"
+        },
+        "reverse_annealing": {
+          "type": "string"
+        },
+        "forward_tail": {
+          "type": "string"
+        },
+        "reverse_tail": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        },
+        "max_products": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template",
+        "forward_annealing",
+        "reverse_annealing",
+        "forward_tail",
+        "reverse_tail",
+        "topology",
+        "max_products"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "primer_thermodynamics",
+    "kind": "tool",
+    "description": "Calculate Primer3 Tm, hairpin and homo/heterodimer thermodynamics under supplied conditions",
+    "source": "local:labos.toolbox.molecular.primer_thermodynamics",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "primer": {
+          "type": "string"
+        },
+        "partner": {
+          "type": "string"
+        },
+        "mv_conc": {
+          "type": "number"
+        },
+        "dv_conc": {
+          "type": "number"
+        },
+        "dntp_conc": {
+          "type": "number"
+        },
+        "dna_conc": {
+          "type": "number"
+        },
+        "temp_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "primer",
+        "partner",
+        "mv_conc",
+        "dv_conc",
+        "dntp_conc",
+        "dna_conc",
+        "temp_c"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": true,
+      "parallel_safe": true,
+      "parallel_group": "molecular",
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "workspace_read",
+    "kind": "tool",
+    "description": "Read exact UTF-8 file from this scientist workspace with SHA256 provenance",
+    "source": "local:labos.toolbox.workspace.Workspace.read",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "default": 1000000
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "workspace_write",
+    "kind": "tool",
+    "description": "Write supplied exact UTF-8 text deterministically; no inference in file saving",
+    "source": "local:labos.toolbox.workspace.Workspace.write",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "write_fasta",
+    "kind": "tool",
+    "description": "Save your exact FASTA content unchanged, with syntax checks and SHA256; no extra inference",
+    "source": "local:labos.toolbox.workspace.Workspace.write_fasta",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "write_csv",
+    "kind": "tool",
+    "description": "Save your exact CSV content unchanged, with syntax checks and SHA256; no extra inference",
+    "source": "local:labos.toolbox.workspace.Workspace.write_csv",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": true
+    }
+  },
+  {
+    "id": "parse_sequence_file",
+    "kind": "tool",
+    "description": "Parse explicit workspace FASTA/GenBank/SnapGene file and retain compound features without format guessing",
+    "source": "local:labos.toolbox.workspace.Workspace.parse_sequence_file",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "workspace_list",
+    "kind": "tool",
+    "description": "List scientist workspace artifacts and file sizes",
+    "source": "local:labos.toolbox.workspace.Workspace.list_files",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "run_code",
+    "kind": "tool",
+    "description": "Run supplied Python or Bash in network-disabled restricted Docker; Biopython, pydna, primer3, MAFFT and BLAST available",
+    "source": "local:labos.toolbox.workspace.DockerRunner.run",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "default": 30
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "default": 100000
+        }
+      },
+      "required": [
+        "language",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ncbi_fetch",
+    "kind": "database",
+    "description": "Fetch explicit NCBI nucleotide accession with exact identity, annotations and provenance",
+    "source": "local:labos.toolbox.databases.Databases.ncbi_fetch",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "accession": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "default": "genbank"
+        }
+      },
+      "required": [
+        "accession"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": "ncbi",
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ncbi_search",
+    "kind": "database",
+    "description": "Run supplied exact Entrez search query in explicitly selected database",
+    "source": "local:labos.toolbox.databases.Databases.ncbi_search",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "database": {
+          "type": "string"
+        },
+        "max_results": {
+          "type": "integer",
+          "default": 10
+        }
+      },
+      "required": [
+        "query",
+        "database"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": "ncbi",
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "pubmed_search",
+    "kind": "database",
+    "description": "Search supplied PubMed query and retrieve actual article abstracts and attribution",
+    "source": "local:labos.toolbox.databases.Databases.pubmed_search",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "max_results": {
+          "type": "integer",
+          "default": 8
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": "ncbi",
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ensembl_lookup",
+    "kind": "database",
+    "description": "Retrieve exact Ensembl species/gene symbol metadata and expanded transcripts",
+    "source": "local:labos.toolbox.databases.Databases.ensembl_lookup",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "species": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "species",
+        "symbol"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ensembl_sequence",
+    "kind": "database",
+    "description": "Retrieve supplied stable ID and explicit genomic/cDNA/CDS/protein sequence type",
+    "source": "local:labos.toolbox.databases.Databases.ensembl_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "stable_id": {
+          "type": "string"
+        },
+        "sequence_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stable_id",
+        "sequence_type"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ensembl_region",
+    "kind": "database",
+    "description": "Fetch exact Ensembl assembly and 1-based inclusive interval with identity checks",
+    "source": "local:labos.toolbox.databases.Databases.ensembl_region",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "species": {
+          "type": "string"
+        },
+        "assembly": {
+          "type": "string"
+        },
+        "chromosome": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "strand": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "species",
+        "assembly",
+        "chromosome",
+        "start",
+        "end",
+        "strand"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "ucsc_sequence",
+    "kind": "database",
+    "description": "Fetch exact UCSC genome/chromosome 0-based half-open interval without alias guessing",
+    "source": "local:labos.toolbox.databases.Databases.ucsc_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "genome": {
+          "type": "string"
+        },
+        "chromosome": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "strand": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "genome",
+        "chromosome",
+        "start",
+        "end",
+        "strand"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "fetch_document",
+    "kind": "database",
+    "description": "Retrieve supplied public literature/vendor/protocol/plasmid URL; source bytes/hash retained on explicit download",
+    "source": "local:labos.toolbox.databases.Databases.fetch_document",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "save_as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_characters": {
+          "type": "integer",
+          "default": 50000
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "search_library",
+    "kind": "database",
+    "description": "Read-only literal search of existing LabOS library: plasmid, sequence, component, feature, enzyme, primer, oligo or reagent; stored ID order, no automatic selection",
+    "source": "local:labos.toolbox.library.LabLibrary.search_library",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "item_type": {
+          "type": "string",
+          "default": "plasmid"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 20
+        },
+        "offset": {
+          "type": "integer",
+          "default": 0
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_library_item",
+    "kind": "database",
+    "description": "Read one existing LabOS library item by exact type and ID, including stored availability and provenance; sequence-record bodies fetched separately",
+    "source": "local:labos.toolbox.library.LabLibrary.get_library_item",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "item_type": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item_type",
+        "item_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_sequence",
+    "kind": "database",
+    "description": "Read exact stored LabOS sequence by sequence_id with metadata and sequence SHA256; no redesign or cleanup",
+    "source": "local:labos.toolbox.library.LabLibrary.get_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_features",
+    "kind": "database",
+    "description": "Read stored annotations and qualifiers by LabOS sequence_id; retain native 1-based inclusive coordinates unchanged",
+    "source": "local:labos.toolbox.library.LabLibrary.get_features",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sequence_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "external_plasmid_catalog",
+    "kind": "database",
+    "description": "Explicitly search locally imported DNASU bulk metadata; external inventory only, no lab-library fallback or network",
+    "source": "local:labos.toolbox.external_catalog.ExternalPlasmidCatalog.search",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 20
+        },
+        "offset": {
+          "type": "integer",
+          "default": 0
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_external_catalog_item",
+    "kind": "database",
+    "description": "Read an explicitly chosen external catalog item ID and original bulk metadata",
+    "source": "local:labos.toolbox.external_catalog.ExternalPlasmidCatalog.get_item",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_external_catalog_sequence",
+    "kind": "database",
+    "description": "Read an explicitly chosen external catalog item ID and its imported FASTA sequence and source hashes; annotations are not inferred",
+    "source": "local:labos.toolbox.external_catalog.ExternalPlasmidCatalog.get_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "search_molecular_library",
+    "kind": "database",
+    "description": "Search the local molecular corpus; compact metadata only; trusted plasmids deduplicated; select plasmid, part/insert or unvalidated explicitly",
+    "source": "local:labos.toolbox.molecular_library.MolecularLibrary.search_molecular_library",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "record_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "default": 20
+        },
+        "offset": {
+          "type": "integer",
+          "default": 0
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_molecular_record",
+    "kind": "database",
+    "description": "Read exact molecular record metadata, provenance and existing/cached annotations; no full sequence",
+    "source": "local:labos.toolbox.molecular_library.MolecularLibrary.get_molecular_record",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "get_molecular_sequence",
+    "kind": "database",
+    "description": "Explicitly retrieve exact deposited molecular sequence and checksum by stable record ID",
+    "source": "local:labos.toolbox.molecular_library.MolecularLibrary.get_molecular_sequence",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": true,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  },
+  {
+    "id": "annotate_molecular_record",
+    "kind": "database",
+    "description": "Reuse deposited annotations or run local pLannotate on an unannotated trusted plasmid and save/cache provisional results",
+    "source": "local:labos.toolbox.molecular_library.MolecularLibrary.annotate_molecular_record",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "pure": false,
+      "parallel_safe": false,
+      "parallel_group": null,
+      "chain_safe": false
+    }
+  }
+]

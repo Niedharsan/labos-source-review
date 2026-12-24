@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labos-ai-first"
+version = "0.4.0"
+description = "One persistent AI scientist with dynamically retrieved resources"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.25,<5", "psycopg[binary]>=3.2,<4"]
+
+[project.optional-dependencies]
+science = ["biopython==1.87", "pydna==5.5.16", "primer3-py==2.3.0", "beautifulsoup4>=4.13,<5"]
+
+[project.scripts]
+labos = "labos.cli:main"
+labos-knowledge = "labos.knowledge.cli:main"
+labos-benchmark = "labos.benchmark.cli:main"
+labos-external-catalog = "labos.toolbox.external_catalog:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"labos.knowledge" = ["data/**/*.json", "data/**/*.md", "data/**/*.csv", "data/**/*.tsv"]

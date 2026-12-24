@@ -1,0 +1,1 @@
+recursive-include src/labos/knowledge/data *.json *.md *.csv *.tsv

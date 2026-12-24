@@ -1,0 +1,861 @@
+method	number	trick	line
+annealed-oligo-insertion	1	Compile vector-compatible overhangs directly into the oligo pair	166
+annealed-oligo-insertion	2	Use two non-compatible vector ends for directionality	185
+annealed-oligo-insertion	3	Preserve a restriction site deliberately	204
+annealed-oligo-insertion	4	Destroy the original site on purpose	223
+annealed-oligo-insertion	5	Expand an MCS with one duplex	242
+annealed-oligo-insertion	6	Add short peptide tags/linkers directly	261
+annealed-oligo-insertion	7	Encode frame/start/stop corrections inside the cassette	280
+annealed-oligo-insertion	8	Clone CRISPR guide spacers without PCR	299
+annealed-oligo-insertion	9	Do not automatically clone the genomic PAM	318
+annealed-oligo-insertion	10	Use annealed oligos for complete shRNA cassettes	337
+annealed-oligo-insertion	11	Use a stuffer/dropout cassette to suppress background	356
+annealed-oligo-insertion	12	Phosphorylate only when the phosphate budget requires it	375
+annealed-oligo-insertion	13	Couple PNK phosphorylation and annealing in one tube	394
+annealed-oligo-insertion	14	Keep oligos unphosphorylated when vector phosphates suffice and tandem ligation is a concern	413
+annealed-oligo-insertion	15	Calculate insert amount in molecules, not apparent mass	432
+annealed-oligo-insertion	16	Redesign hairpin-prone oligos instead of only changing annealing temperature	451
+annealed-oligo-insertion	17	Use controlled slow cooling when annealing is the uncertain layer	470
+annealed-oligo-insertion	18	Make purification conditional on length and error cost	489
+annealed-oligo-insertion	19	Replace a short vector region by cassette mutagenesis	508
+annealed-oligo-insertion	20	Encode a small saturation library directly in the cassette	527
+annealed-oligo-insertion	21	Split an overlong cassette into multiple Type IIS oligo parts	546
+annealed-oligo-insertion	22	Add post-assembly restriction counterselection	565
+annealed-oligo-insertion	23	Switch the same cassette to HiFi/Gibson when restriction sites are the wrong interface	584
+annealed-oligo-insertion	24	Promote an error-prone two-oligo cassette to another DNA representation	603
+basic-assembly	1	Standardize a reusable fragment once instead of PCR-amplifying it for every construct	161
+basic-assembly	2	Domesticate an internal BsaI site by synonymous or otherwise neutral editing	181
+basic-assembly	3	Move the BASIC part boundary instead of mutating a biologically constrained internal BsaI site	201
+basic-assembly	4	Encode a very short DNA element in a linker rather than as a standalone BASIC part	221
+basic-assembly	5	Merge a short part into a neighboring reusable part when linker encoding is not appropriate	241
+basic-assembly	6	Encode RBS strength in UTR-RBS linkers while reusing the same CDS part	261
+basic-assembly	7	Encode short peptide fusion sequences in fusion linkers	281
+basic-assembly	8	Reverse a reusable part by changing linker routing rather than recloning the part	301
+basic-assembly	9	Reorder the same part set by changing only linkers	321
+basic-assembly	10	Enforce one use of each linker identity per assembly round	341
+basic-assembly	11	Treat SPRI purification as a mechanistic step, not an optional cleanup	361
+basic-assembly	12	Refresh bead or purification reagents before assuming all clip ligations failed	381
+basic-assembly	13	Use methylated LMP/LMS linkers to make a composite part reusable in the next BASIC round	401
+basic-assembly	14	Use the validated methylation position rather than treating any methylated BsaI base as equivalent	421
+basic-assembly	15	Treat origin and antibiotic resistance as modular BASIC parts	441
+basic-assembly	16	Reuse the BASIC SEVA collection instead of re-engineering common backbone combinations	461
+basic-assembly	17	Use a dropout/counterselection cassette to make backbone replacement visible	481
+basic-assembly	18	Build combinatorial promoter/RBS/part libraries by pooling alternatives at one linker-addressed position	501
+basic-assembly	19	Separate assembly representation from viability when pooled BASIC designs are toxic	521
+basic-assembly	20	Avoid interpreting pooled BASIC variant frequencies as automatically unbiased	541
+basic-assembly	21	Use DNA-BOT when many constructs share clips, rather than repeating common clip reactions	561
+basic-assembly	22	Use basicsynbio to reject physically invalid BASIC designs before ordering DNA	581
+basic-assembly	23	Use methylated hierarchy instead of changing vector tier when large constructs need staged assembly	601
+basic-assembly	24	Switch away from BASIC when standardization scars or BsaI constraints cost more than future reuse saves	621
+biobrick-3a-assembly	1	Add RFC10 prefix/suffix by PCR or synthesis when a useful part is not yet standardized	140
+biobrick-3a-assembly	2	Domesticate internal RFC10 restriction sites with the smallest biologically safe edit	160
+biobrick-3a-assembly	3	Move a part boundary instead of mutating an immutable internal site	180
+biobrick-3a-assembly	4	Use the shortened CDS prefix at RBS-to-CDS junctions	200
+biobrick-3a-assembly	5	Use 3A antibiotic orthogonality to eliminate source-plasmid purification	220
+biobrick-3a-assembly	6	Choose the destination antibiotic based on the actual source backbones	240
+biobrick-3a-assembly	7	PCR-prepare destination backbones in batch to suppress uncut-vector background	260
+biobrick-3a-assembly	8	Use ccdB/dropout destination vectors when intact destination background remains costly	280
+biobrick-3a-assembly	9	Use Amplified Insert Assembly when the part is too small for reliable gel recovery	300
+biobrick-3a-assembly	10	Use DpnI in AIA to destroy methylated insert-template plasmid	320
+biobrick-3a-assembly	11	Dephosphorylate the vector in AIA when self-ligation dominates	340
+biobrick-3a-assembly	12	Keep common BioBrick plasmids as low-consumption PCR templates for repeated AIA	360
+biobrick-3a-assembly	13	Choose which partner is the amplified insert based on PCR tractability	380
+biobrick-3a-assembly	14	Use RFC23 or RFC25 when the junction must encode an in-frame protein fusion	400
+biobrick-3a-assembly	15	Treat the fusion scar as peptide sequence, not as a cloning annotation	420
+biobrick-3a-assembly	16	Avoid the RFC23 Dam/XbaI methylation trap by changing boundary or host strategy	440
+biobrick-3a-assembly	17	Use adapter parts to bridge RFC10 and fusion-standard components	460
+biobrick-3a-assembly	18	Build custom BioBrick vectors from standardized origin and resistance modules	480
+biobrick-3a-assembly	19	Use an MCS BioBrick as an interoperability bridge to classical cloning	500
+biobrick-3a-assembly	20	Build large constructs with a balanced assembly tree rather than strictly left-to-right serial addition	520
+biobrick-3a-assembly	21	Use BioBrick idempotency deliberately for repeat concatenation	540
+biobrick-3a-assembly	22	Make a part dual-compatible with RFC10 and a modern Type IIS standard when future reuse is uncertain	560
+biobrick-3a-assembly	23	Preserve validated BioBrick parts but switch the final joining chemistry when scars or seriality dominate	580
+biobrick-3a-assembly	24	Treat current Registry compatibility as metadata, not proof of part performance	600
+blunt-end-ligation	1	Generate the insert blunt directly with a proofreading polymerase	288
+blunt-end-ligation	2	Re-polish a Taq/nonproofreading PCR product only when blunt capture is still preferable	310
+blunt-end-ligation	3	Convert incompatible restriction fragments to blunt by polymerase end repair	332
+blunt-end-ligation	4	Choose fill-in versus chew-back based on sequence preservation	354
+blunt-end-ligation	5	Keep one cohesive end and blunt only the other	376
+blunt-end-ligation	6	Use a PCR-generated vector as a built-in anti-self-ligation backbone	398
+blunt-end-ligation	7	Put the required phosphate directly on PCR primers	420
+blunt-end-ligation	8	Kinase the insert instead of abandoning a dephosphorylated vector	442
+blunt-end-ligation	9	Use vector dephosphorylation conditionally, not automatically	464
+blunt-end-ligation	10	Make nominally blunt cloning directional by asymmetric phosphorylation	486
+blunt-end-ligation	11	Keep the blunt-cutting restriction enzyme in the ligation to destroy empty-vector products	508
+blunt-end-ligation	12	Use cycle restriction–ligation when simple restriction selection is not strong enough	530
+blunt-end-ligation	13	Put the blunt cloning site inside a ccdB lethal cassette	552
+blunt-end-ligation	14	Reuse pCRZero or a pJET-style positive-selection blunt vector	574
+blunt-end-ligation	15	Prefer a native blunt restriction end when polishing is the weak layer	596
+blunt-end-ligation	16	Use crowding/blunt-specific ligase formulations as a kinetics rescue	618
+blunt-end-ligation	17	Do not carry prolonged PEG ligation directly into transformation	640
+blunt-end-ligation	18	Optimize total DNA concentration, not only insert:vector ratio	662
+blunt-end-ligation	19	Run a small ratio panel instead of treating one literature ratio as universal	684
+blunt-end-ligation	20	Treat short inserts/adaptors as a molecule-number problem	706
+blunt-end-ligation	21	For large inserts, reduce concatemer pressure and optimize transformation separately	728
+blunt-end-ligation	22	Convert blunt ends to reusable sticky ends with phosphorylated adaptors/linkers	750
+blunt-end-ligation	23	Ligate library variants separately before pooling when representation matters	772
+blunt-end-ligation	24	Use blunt ligation as a temporary capture route, not necessarily the final construct route	794
+bxb1-serine-integrase-cassette-exchange	1	Prefer a genomic attP landing pad with an attB donor when modern mammalian off-target data support it	158
+bxb1-serine-integrase-cassette-exchange	2	Preserve the reciprocal architecture when a legacy genomic attB system is already validated	178
+bxb1-serine-integrase-cassette-exchange	3	Use the GT and GA central-dinucleotide variants as separate Bxb1 address channels	198
+bxb1-serine-integrase-cassette-exchange	4	Avoid palindromic central dinucleotides when deterministic orientation matters	218
+bxb1-serine-integrase-cassette-exchange	5	Expand to additional central-dinucleotide channels only after all-by-all testing	238
+bxb1-serine-integrase-cassette-exchange	6	Use a promoterless donor as a molecular gate for correct landing-pad integration	258
+bxb1-serine-integrase-cassette-exchange	7	Couple integration to loss and gain of orthogonal reporters	278
+bxb1-serine-integrase-cassette-exchange	8	Validate single-copy landing pads before using pooled libraries	298
+bxb1-serine-integrase-cassette-exchange	9	Use one orthogonal Bxb1 pair to excise unwanted bacterial donor backbone after integration	318
+bxb1-serine-integrase-cassette-exchange	10	Use two-site cassette exchange when donor-backbone exclusion must be intrinsic	338
+bxb1-serine-integrase-cassette-exchange	11	Avoid dual-integrase DICE when one-enzyme orthogonal Bxb1 architecture can achieve the same routing	358
+bxb1-serine-integrase-cassette-exchange	12	Keep gp47 absent when stable one-way integration is the goal	378
+bxb1-serine-integrase-cassette-exchange	13	Add gp47 only when deliberate attL × attR excision is the desired operation	398
+bxb1-serine-integrase-cassette-exchange	14	Improve nuclear localization before simply increasing Bxb1 expression in mammalian cells	418
+bxb1-serine-integrase-cassette-exchange	15	Use evolved or hyperactive Bxb1 variants when enzyme activity—not donor delivery—is limiting	438
+bxb1-serine-integrase-cassette-exchange	16	Diagnose donor delivery before changing the att site or integrase	458
+bxb1-serine-integrase-cassette-exchange	17	Choose landing-pad loci with accessible chromatin rather than treating locus as neutral	478
+bxb1-serine-integrase-cassette-exchange	18	Use promoter-trap single-copy landing pads for pooled variant libraries	498
+bxb1-serine-integrase-cassette-exchange	19	Model integration-library coverage separately from single-donor recombination efficiency	518
+bxb1-serine-integrase-cassette-exchange	20	Use large-payload donor systems without assuming the recombinase itself is the size bottleneck	538
+bxb1-serine-integrase-cassette-exchange	21	Verify both attL and attR junctions rather than using marker selection alone	558
+bxb1-serine-integrase-cassette-exchange	22	Monitor pseudosite integration explicitly when using high-activity Bxb1 variants	578
+bxb1-serine-integrase-cassette-exchange	23	Preserve a validated landing pad and make donor construction modular upstream of the att site	598
+bxb1-serine-integrase-cassette-exchange	24	Switch integrase or joining strategy when Bxb1 is locus/host limited rather than endlessly optimizing att sites	618
+cpec	1	Add CPEC overlaps directly in PCR primer tails	135
+cpec	2	Restriction-linearize a verified backbone instead of PCR-amplifying it	155
+cpec	3	Inverse-PCR linearize when no suitable vector restriction site exists	175
+cpec	4	Remove parental plasmid after inverse-PCR vector preparation	195
+cpec	5	Balance fragments by molar amount rather than DNA mass	215
+cpec	6	Match assembly-cycle count to fragment complexity rather than maximizing cycles	235
+cpec	7	Choose polymerase for long full-length extension, not only advertised fidelity	255
+cpec	8	Move the seam to equalize overlap melting behavior	275
+cpec	9	Move seams away from repeated terminal sequence	295
+cpec	10	Use orthogonal synthetic linkers when native seams are intrinsically repetitive	315
+cpec	11	Keep native scarless overlaps when linker DNA would perturb regulatory context	335
+cpec	12	Exploit CPEC's lack of exonuclease for very short DNA parts	355
+cpec	13	Embed an oligo-scale part in a primer when fragment count—not chew-back—is the bottleneck	375
+cpec	14	Split one difficult long fragment into several easier PCR pieces	395
+cpec	15	Use hierarchy when repeated termini or fragment count makes one-pot priming ambiguous	415
+cpec	16	Treat full-fragment internal homology as a mispriming risk unique to polymerase-driven extension	435
+cpec	17	Fold point mutations or short sequence edits into the overlap primers	455
+cpec	18	Use CPEC as the capture step for an error-prone-PCR library	475
+cpec	19	Preserve combinatorial diversity by avoiding variable sequence inside the overlap itself	495
+cpec	20	Use designed screening/dropout architecture to distinguish vector background from true CPEC products	515
+cpec	21	Do not require post-CPEC DNA purification before ordinary transformation unless carryover is the problem	535
+cpec	22	Switch to Gibson/HiFi when polymerase-only completion becomes the weak layer	555
+cpec	23	Prefer CPEC over chew-back assembly when tiny fragments are essential but extension paths remain short	575
+cpec	24	Treat CPEC overlap design as portable—but not automatically optimal—for SLIC/Gibson/SLiCE	595
+cre-loxp-univector-creator	1	Reuse one verified pUNI/Creator donor across many acceptors	137
+cre-loxp-univector-creator	2	Convert a frequently used vector into a Cre acceptor once	157
+cre-loxp-univector-creator	3	Use R6Kγ/pir host routing as positive selection in UPS	177
+cre-loxp-univector-creator	4	Diagnose no-colony UPS failures by host genotype before enzyme amount	197
+cre-loxp-univector-creator	5	Use Creator positive/negative selection rather than screening recombination equilibrium manually	217
+cre-loxp-univector-creator	6	Add a donor dropout marker to simplify the pre-Cre cloning step	237
+cre-loxp-univector-creator	7	Retrofit donor MCS with rare cutters to capture legacy ORFs without redesigning the Cre layer	257
+cre-loxp-univector-creator	8	Build the donor by Gibson/In-Fusion/Golden Gate, then reuse Cre indefinitely	277
+cre-loxp-univector-creator	9	Model the 34-bp lox site as a real sequence scar	297
+cre-loxp-univector-creator	10	Move start/stop codons or tag ownership so the lox site is untranslated	317
+cre-loxp-univector-creator	11	Use Creator Splice to remove lox-derived coding sequence in mammalian expression	337
+cre-loxp-univector-creator	12	Do not generalize splice-based scar removal to bacterial expression	357
+cre-loxp-univector-creator	13	Use heterospecific lox pairs when directional cassette transfer is required	377
+cre-loxp-univector-creator	14	Prefer strongly orthogonal variants such as lox2272 over imperfectly isolated lox511 when cross-talk matters	397
+cre-loxp-univector-creator	15	Use lox66/lox71 arm mutants when shifting equilibrium toward stable integration is the actual goal	417
+cre-loxp-univector-creator	16	Inventory every lox site in the final molecule before adding Cre	437
+cre-loxp-univector-creator	17	Use lox orientation to prevent accidental inversion/excision in converted vectors	457
+cre-loxp-univector-creator	18	Transfer whole donor libraries only after modeling population bottlenecks	477
+cre-loxp-univector-creator	19	Separate ORF correctness from acceptor-expression correctness	497
+cre-loxp-univector-creator	20	Make Cre enzyme locally when high-throughput cost is the bottleneck	517
+cre-loxp-univector-creator	21	Treat Cre reaction buffer as a recoverability variable, not only an enzyme-activity variable	537
+cre-loxp-univector-creator	22	Use current standalone Cre with legacy Creator/Univector vectors instead of assuming the discontinued kit makes the system unusable	557
+cre-loxp-univector-creator	23	Switch to Gateway when destination diversity or multisite recombination outweighs Cre simplicity	577
+cre-loxp-univector-creator	24	Switch to scarless homology or Type IIS assembly when exact native junction sequence is mandatory	597
+crispr-assisted-dna-capture-catch	1	Preserve the chromosome in agarose instead of purifying naked genomic DNA	286
+crispr-assisted-dna-capture-catch	2	Move capture boundaries to nearby usable PAMs	306
+crispr-assisted-dna-capture-catch	3	Design multiple guide candidates for each flank	326
+crispr-assisted-dna-capture-catch	4	Reject off-target guides that cut inside the intended locus	346
+crispr-assisted-dna-capture-catch	5	Do not over-prioritize guide orientation	366
+crispr-assisted-dna-capture-catch	6	Compile capture-vector homology to the exact nuclease-generated ends	386
+crispr-assisted-dna-capture-catch	7	Use PFGE as cleavage QC without purifying the target	406
+crispr-assisted-dna-capture-catch	8	Purify the PFGE target when physical enrichment is more valuable than yield	426
+crispr-assisted-dna-capture-catch	9	Use a BAC/large-insert vector rather than a high-copy routine plasmid	446
+crispr-assisted-dna-capture-catch	10	Use conditional BAC copy-up only after stable capture	466
+crispr-assisted-dna-capture-catch	11	Shorten the capture if nonessential flanks are driving the size burden	486
+crispr-assisted-dna-capture-catch	12	Capture an oversized locus as independently verified blocks	506
+crispr-assisted-dna-capture-catch	13	Switch to CRISPR–TAR for very large or complex-genome loci	526
+crispr-assisted-dna-capture-catch	14	Put Cas9 cuts close to TAR hooks	546
+crispr-assisted-dna-capture-catch	15	Switch from Gibson to ExoCET/RecET when empty-vector background dominates	566
+crispr-assisted-dna-capture-catch	16	Use CAPTURE for high-GC/repeat-rich microbial BGCs	586
+crispr-assisted-dna-capture-catch	17	Use Cas12a + ligation-style CAT-FISHING when direct ligation is preferable	606
+crispr-assisted-dna-capture-catch	18	Change nuclease when PAM grammar is the limiting layer	626
+crispr-assisted-dna-capture-catch	19	Use CATCH as an enrichment method and skip cloning entirely	646
+crispr-assisted-dna-capture-catch	20	Use direct sequencing as a diagnostic when cloning repeatedly fails	666
+crispr-assisted-dna-capture-catch	21	Use a stable/recombination-reduced propagation host for repeat-rich captures	686
+crispr-assisted-dna-capture-catch	22	Build downstream transfer functions into the capture vector	706
+crispr-assisted-dna-capture-catch	23	Validate internal structure, not just the two capture junctions	726
+crispr-assisted-dna-capture-catch	24	Treat CRISPR excision as reusable routing metadata, not a commitment to one capture chemistry	746
+de-novo-synthetic-construction	1	Synthesize only the changed region and reuse the verified backbone	392
+de-novo-synthetic-construction	2	Order the synthetic gene directly in the final destination vector	414
+de-novo-synthetic-construction	3	Move synthesis boundaries away from difficult sequence	436
+de-novo-synthetic-construction	4	Synonymously recode only the local synthesis bottleneck	458
+de-novo-synthetic-construction	5	Separate “manufacturability optimization” from “expression optimization”	480
+de-novo-synthetic-construction	6	Preserve rare/special codon patterns when they may carry biological information	502
+de-novo-synthetic-construction	7	Domesticate restriction and Type IIS sites during synthesis	524
+de-novo-synthetic-construction	8	Add future assembly interfaces while the DNA is synthesized	546
+de-novo-synthetic-construction	9	Use a sequence-verified clonal gene when linear-fragment fidelity/screening is the bottleneck	568
+de-novo-synthetic-construction	10	Change commercial product class before redesigning fixed biology	590
+de-novo-synthetic-construction	11	Try another supplier/model before declaring the sequence impossible	612
+de-novo-synthetic-construction	12	Split a vendor-rejected repetitive noncoding sequence into short synthons and Golden Gate it locally	634
+de-novo-synthetic-construction	13	Use error correction before cloning when synthesizing from oligos in-house	656
+de-novo-synthetic-construction	14	Replace only the block carrying a recurrent synthetic error	678
+de-novo-synthetic-construction	15	Build large designs hierarchically with verified checkpoints	700
+de-novo-synthetic-construction	16	Reuse sequence-verified synthetic blocks as physical inventory	722
+de-novo-synthetic-construction	17	Redesign cryptic E. coli expression while preserving the intended host function	744
+de-novo-synthetic-construction	18	Insert a removable intron to interrupt bacterial toxicity when exact protein coding must be restored in the final eukaryotic host	766
+de-novo-synthetic-construction	19	Change vector copy number or host before redesigning biologically fixed sequence	788
+de-novo-synthetic-construction	20	Use whole-plasmid sequencing to verify the backbone, not only the synthetic insert	810
+de-novo-synthetic-construction	21	Use synthetic fragments as direct repair/assembly substrates rather than first cloning them into an intermediate vector	832
+de-novo-synthetic-construction	22	Design pooled synthetic fragments with orthogonal amplification handles	854
+de-novo-synthetic-construction	23	Add diagnostic landmarks/watermarks while sequence is already synthetic	876
+de-novo-synthetic-construction	24	Debug synthetic biology separately from synthetic DNA identity	898
+enzyme-free-cloning-efc	1	Put the cohesive end only in the long-primer tail	134
+enzyme-free-cloning-efc	2	Reuse the same vector short/long primer set across many inserts	154
+enzyme-free-cloning-efc	3	Move the physical seam to improve the overhang while preserving the final molecule	174
+enzyme-free-cloning-efc	4	Treat cycled reannealing as a required product-generation step	194
+enzyme-free-cloning-efc	5	Use high-fidelity polymerase for both vector and insert PCR	214
+enzyme-free-cloning-efc	6	Purify primary PCRs when off-target products inherit usable stagger tails	234
+enzyme-free-cloning-efc	7	Skip purification when PCR is clean and throughput is the dominant constraint	254
+enzyme-free-cloning-efc	8	Reuse an existing LIC-compatible vector instead of PCR-amplifying the backbone	274
+enzyme-free-cloning-efc	9	Prepare a large batch of reusable EFC-compatible vector once	294
+enzyme-free-cloning-efc	10	Build N- or C-terminal tags directly into the EFC junction	314
+enzyme-free-cloning-efc	11	Make fusion-protein boundaries independent of restriction sites	334
+enzyme-free-cloning-efc	12	Use DpnI in self-assembly variants when plasmid templates dominate false positives	354
+enzyme-free-cloning-efc	13	Replace DpnI with genetic selection when parent plasmids cannot survive	374
+enzyme-free-cloning-efc	14	Design overhangs as a globally orthogonal set for multi-fragment self-assembly	394
+enzyme-free-cloning-efc	15	Avoid extreme overhang GC composition	414
+enzyme-free-cloning-efc	16	Do not treat the shortest demonstrated overhang as a universal rule	434
+enzyme-free-cloning-efc	17	Split a long PCR-resistant fragment and reconstruct it by self-assembly	454
+enzyme-free-cloning-efc	18	Use multiple selection markers or split-marker logic to enrich complete multi-fragment assemblies	474
+enzyme-free-cloning-efc	19	Directly transform EFC products into an expression strain when the cloning-host pass adds no value	494
+enzyme-free-cloning-efc	20	Reuse LIC vector families to swap affinity/solubility tags without re-engineering inserts	514
+enzyme-free-cloning-efc	21	Use AQUA/SEFC-style direct in-vivo assembly when duplicate stagger-PCR reactions add no value	534
+enzyme-free-cloning-efc	22	Switch to Gibson/HiFi/SLIC when vector PCR or heteroduplex generation is the weak layer	554
+enzyme-free-cloning-efc	23	Preserve a verified backbone with restriction-linearized homology assembly instead of PCR-amplifying the vector	574
+enzyme-free-cloning-efc	24	Model classic EFC, HTP EFC, and SA cloning as different inventory states	594
+fastcloning	1	Add vector homology in insert-primer tails	91
+fastcloning	2	Move the physical seam without changing the final construct	111
+fastcloning	3	Use whole-vector PCR to bypass restriction-map constraints	131
+fastcloning	4	Use DpnI only when parent-template chemistry makes it useful	151
+fastcloning	5	Let selectable-marker differences eliminate parental background when possible	171
+fastcloning	6	Skip PCR purification when both reactions are clean	191
+fastcloning	7	Purify only when off-target amplicons are plausible cloning substrates	211
+fastcloning	8	Keep PCR cycle burden low when yield allows	231
+fastcloning	9	Encode short insertions directly across two long primers	251
+fastcloning	10	Promote a long insertion from primer sequence to a separate fragment	271
+fastcloning	11	Represent a deletion as omitted sequence between new primer boundaries	291
+fastcloning	12	Fold multiple nearby substitutions into one replacement region	311
+fastcloning	13	Build chimeras by replacing one domain/segment rather than rebuilding the whole gene	331
+fastcloning	14	Move a chimera boundary using synonymous or sequence-equivalent bases when protein sequence must stay fixed	351
+fastcloning	15	Standardize a universal adapter across destination vectors for HTFC	371
+fastcloning	16	Reuse a common insert PCR across an entire standardized vector panel	391
+fastcloning	17	Use HTFC-style modularity for polycistronic construct generation	411
+fastcloning	18	Split a difficult backbone into multiple PCR fragments only when it actually lowers risk	431
+fastcloning	19	Treat substantial repeated sequence as a pre-experiment warning	451
+fastcloning	20	Preserve FastCloning primers but switch the final joining step to Gibson/HiFi when direct repair is unreliable	471
+fastcloning	21	Preserve a verified backbone by switching to RF/megaprimer cloning	491
+fastcloning	22	Preserve a verified backbone by restriction-linearizing it and using a homology assembly	511
+fastcloning	23	Treat long-primer synthesis quality as its own failure layer	531
+fastcloning	24	Use FastCloneAssist to automate primer classes, then independently validate the final construct	551
+fen1-flap-endonuclease-surevector	1	Add module-specific overlap identities in the GOI PCR primers	153
+fen1-flap-endonuclease-surevector	2	Move the seam to escape repeat-rich or high-GC overlap sequence	173
+fen1-flap-endonuclease-surevector	3	Increase denaturation stringency when high-GC secondary structure is suspected	193
+fen1-flap-endonuclease-surevector	4	Preserve effective overlap length when adding a protease-cleavage site or linker	213
+fen1-flap-endonuclease-surevector	5	Make a new functional module once and give it an existing SureVector slot grammar	233
+fen1-flap-endonuclease-surevector	6	Swap only the biological module that causes failure	253
+fen1-flap-endonuclease-surevector	7	Reuse one GOI across many expression-vector configurations	273
+fen1-flap-endonuclease-surevector	8	Treat overlap identities as an address system and check them globally	293
+fen1-flap-endonuclease-surevector	9	Move custom overlaps away from internal repeats rather than increasing homology indiscriminately	313
+fen1-flap-endonuclease-surevector	10	Use DpnI only for methylated plasmid-template background	333
+fen1-flap-endonuclease-surevector	11	Purify the GOI PCR when wrong amplicons inherit valid overlaps	353
+fen1-flap-endonuclease-surevector	12	Use a bridge fragment when direct fragment-to-fragment homology is awkward	373
+fen1-flap-endonuclease-surevector	13	Reuse universal primer/adaptor tails across a synthesis panel	393
+fen1-flap-endonuclease-surevector	14	Treat polymerase amount as a balance variable, not a monotonic accelerator	413
+fen1-flap-endonuclease-surevector	15	Preserve ligase activity when the goal is a transformation-ready completed molecule	433
+fen1-flap-endonuclease-surevector	16	Model the preferred FEN1 double-flap geometry when designing custom FEN chemistry	453
+fen1-flap-endonuclease-surevector	17	Keep the 5′ flap physically accessible in custom FEN designs	473
+fen1-flap-endonuclease-surevector	18	Use combinatorial assembly to search vector context instead of predicting one “best” vector	493
+fen1-flap-endonuclease-surevector	19	Use RBS overlap sequence itself as a functional inter-gene junction in bicistronic designs	513
+fen1-flap-endonuclease-surevector	20	Keep small parts as intact modules rather than exposing them to destructive exonuclease chew-back	533
+fen1-flap-endonuclease-surevector	21	Use the current SureVector online tool to preserve the validated overlap grammar	553
+fen1-flap-endonuclease-surevector	22	Preserve a validated SureVector backbone context but use Gibson for one difficult custom payload	573
+fen1-flap-endonuclease-surevector	23	Switch repeat-rich multi-fragment payloads to Golden Gate when short cohesive-end routing is more deterministic	593
+fen1-flap-endonuclease-surevector	24	Separate “FEN assembly” from USER cloning in software and method knowledgebases	613
+gateway-cloning	1	Design the Entry insert from the final Destination context backward	134
+gateway-cloning	2	Use attB Adapter PCR when full Gateway-tailed primers become unwieldy	154
+gateway-cloning	3	Generate the Entry clone by directional TOPO instead of BP	174
+gateway-cloning	4	Generate the Entry clone by restriction/ligation into pENTR	194
+gateway-cloning	5	Collapse BP and LR into a single combined reaction for one-off single inserts	214
+gateway-cloning	6	Generate attL-flanked linear DNA directly for LR in specialized rapid-one-step Gateway workflows	234
+gateway-cloning	7	Build a custom fusion by overlap-extension PCR, then let Gateway handle only the outer transfer	254
+gateway-cloning	8	Convert an existing expression vector into a Gateway Destination vector	274
+gateway-cloning	9	Choose the correct Gateway reading-frame cassette instead of editing the ORF unnecessarily	294
+gateway-cloning	10	Linearize an unusually large Destination vector within the Gateway cassette when LR efficiency becomes limiting	314
+gateway-cloning	11	Switch from TOPO Entry cloning to BP/pDONR for long inserts	334
+gateway-cloning	12	Treat the Entry clone as reusable inventory across many Destination vectors	354
+gateway-cloning	13	Use a PCR-generated linear attL cassette when Entry and Destination vectors share the same antibiotic marker	374
+gateway-cloning	14	Use restriction digestion to remove/disable the Entry backbone marker before LR	394
+gateway-cloning	15	Use MultiSite Gateway when reusable ordered modules matter more than scarless internal junctions	414
+gateway-cloning	16	Diagnose MultiSite failures by substituting validated control Entry clones one component at a time	434
+gateway-cloning	17	Do not mix old three-fragment MultiSite and MultiSite Pro parts merely because both are 'Gateway'	454
+gateway-cloning	18	Use a protease-cleavage strategy when att-derived peptide compromises near-native protein production	474
+gateway-cloning	19	Propagate unrecombined ccdB vectors in resistant cells, but select recombinant products in ccdB-sensitive cells	494
+gateway-cloning	20	Treat high no-Entry LR background as a possible damaged ccdB cassette	514
+gateway-cloning	21	Screen expression-clone colonies for hidden Entry-plasmid cotransformation	534
+gateway-cloning	22	Use Golden Gate or overlap assembly inside a Gateway cassette, not necessarily instead of Gateway	554
+gateway-cloning	23	Use Entry-clone PCR as a route to change selection logic without changing the transferred sequence	574
+gateway-cloning	24	Switch away from Gateway when exact native junction sequence is the non-negotiable constraint	594
+gibson-assembly	1	Encode missing homology—and small desired sequence changes—directly in PCR primers	96
+gibson-assembly	2	Put the new homology on the insert and reuse one pre-linearized recipient vector	116
+gibson-assembly	3	Restriction-linearize a large or amplification-resistant backbone instead of inverse PCR	136
+gibson-assembly	4	Split a difficult long backbone or fragment into easier PCR pieces	156
+gibson-assembly	5	Move or pad an assembly boundary away from a hairpin, repeat, or ambiguous end	176
+gibson-assembly	6	Replace a tiny dsDNA fragment with a synthetic ssDNA bridge or annealed oligos	196
+gibson-assembly	7	Fold site-directed mutagenesis into the assembly PCR instead of doing a separate mutagenesis step	216
+gibson-assembly	8	Split a selectable marker across an assembly seam to suppress vector-only background	236
+gibson-assembly	9	PCR-linearize the vector and remove parental template when background—not PCR—is the dominant problem	256
+gibson-assembly	10	Skip PCR cleanup only when fragment purity and carryover make it a low-risk shortcut	276
+gibson-assembly	11	Change the propagation host or vector copy/expression context when the assembly is correct but colonies are poor or unstable	296
+gibson-assembly	12	Bypass bacterial cloning temporarily when the real requirement is only an assembled DNA template	316
+gibson-assembly	13	Add ET SSB when multi-fragment/secondary-structure behavior suggests exposed ssDNA is the weak point	336
+gibson-assembly	14	Reuse the overlap design with a cheaper or differently behaving overlap-assembly chemistry	356
+gibson-assembly	15	Use hierarchical assembly—or a different junction code—when repeated termini make one-pot ordering ambiguous	376
+gibson-assembly	16	Break a repetitive coding overlap with synonymous codons	396
+gibson-assembly	17	Use iterative digest-and-Gibson architecture for very long defined tandem repeats	416
+gibson-assembly	18	Introduce AT-rich universal terminal handles and hierarchy for large high-GC assemblies	436
+gibson-assembly	19	Decouple assembly efficiency from transformation when diagnosing a stubborn construct	456
+gibson-assembly	20	Treat 3′ non-templated PCR additions as an end-compatibility problem, not a mysterious Gibson failure	476
+golden-gate-assembly	1	Add the complete Golden Gate interface in PCR primer tails	66
+golden-gate-assembly	2	Move the fragment boundary to obtain a better native overhang	86
+golden-gate-assembly	3	Domesticate an internal Type IIS site with the smallest acceptable edit	106
+golden-gate-assembly	4	Use the unwanted internal Type IIS site as the assembly seam	126
+golden-gate-assembly	5	Switch the Type IIS enzyme instead of changing the payload	146
+golden-gate-assembly	6	Use a longer-recognition enzyme such as PaqCI to reduce domestication	166
+golden-gate-assembly	7	PCR-convert a legacy vector into a Golden Gate destination vector	186
+golden-gate-assembly	8	Use Expanded Golden Gate (ExGG) with an existing conventional restriction vector	206
+golden-gate-assembly	9	Score the entire overhang set with empirical ligase-fidelity data	226
+golden-gate-assembly	10	Optimize correct-ligation strength as well as mismatch fidelity	246
+golden-gate-assembly	11	Use data-optimized overhang sets for high-complexity assembly	266
+golden-gate-assembly	12	Use hierarchy when one-pot complexity is the dominant risk	286
+golden-gate-assembly	13	Use GoldenBraid-style alternating destination classes for iterative growth	306
+golden-gate-assembly	14	Use SapI/start-stop codon fusion sites to avoid a standardized coding-boundary scar	326
+golden-gate-assembly	15	Fold defined or saturation mutagenesis into Golden Gate part generation	346
+golden-gate-assembly	16	Preclone library fragments only when it protects diversity or reuse	366
+golden-gate-assembly	17	Use direct PCR amplicons and skip precloning for one-off builds	386
+golden-gate-assembly	18	Treat Type IIS-containing primer dimers as functional assembly competitors	406
+golden-gate-assembly	19	Preserve one unavoidable internal BsaI site as a special rescue	426
+golden-gate-assembly	20	Predict methylation-sensitive cleavage before blaming enzyme stock	446
+golden-gate-assembly	21	Combine Golden Gate with Gateway when assembly and destination transfer are different problems	466
+golden-gate-assembly	22	Treat Golden Gate standards as formal grammars, not just enzyme labels	486
+golden-gate-assembly	23	Bypass bacterial cloning when the endpoint is a linear cell-free template	506
+golden-gate-assembly	24	Feed oligo pools into Golden Gate for pooled variant or guide libraries	526
+in-fusion-cloning	1	Put vector homology directly into insert PCR primers	133
+in-fusion-cloning	2	Reuse one verified linear vector across many insert variants	153
+in-fusion-cloning	3	Split homology between adjacent PCR-derived fragments	173
+in-fusion-cloning	4	Split overlap between insert and vector when the vector is inverse-PCR linearized	193
+in-fusion-cloning	5	Restriction-linearize a large or difficult backbone instead of amplifying it	213
+in-fusion-cloning	6	Inverse-PCR linearize the vector when uncut-vector background is the problem	233
+in-fusion-cloning	7	Move the fragment boundary away from repeated or ambiguous homology	253
+in-fusion-cloning	8	Increase to the validated multi-fragment overlap regime rather than simply adding more DNA	273
+in-fusion-cloning	9	Preserve the restriction site used for vector linearization when future reuse needs it	293
+in-fusion-cloning	10	Deliberately consume a restriction site at the final seamless junction	313
+in-fusion-cloning	11	Encode a reading-frame correction in the overlap rather than changing vector or insert wholesale	333
+in-fusion-cloning	12	Remove a stop codon during cloning instead of doing separate mutagenesis	353
+in-fusion-cloning	13	Fold a substitution, deletion, or short insertion into inverse-PCR In-Fusion mutagenesis	372
+in-fusion-cloning	14	Replace a vector segment and insert new DNA in the same reaction	392
+in-fusion-cloning	15	Treat a 50–150-bp sequence as a synthetic oligo insert	412
+in-fusion-cloning	16	Split one difficult long PCR into multiple easier In-Fusion fragments	432
+in-fusion-cloning	17	Preassemble a problematic subset before the final multi-fragment reaction	452
+in-fusion-cloning	18	Use high-throughput universal vector architecture rather than redesigning every expression clone	472
+in-fusion-cloning	19	Purify exact PCR products when competing bands could become real assembly substrates	492
+in-fusion-cloning	20	Remove parental vector after inverse PCR before optimizing assembly chemistry	512
+in-fusion-cloning	21	Do not dephosphorylate a restriction-linearized vector	532
+in-fusion-cloning	22	Reduce transformed reaction volume when assembly controls look good but colonies are absent	552
+in-fusion-cloning	23	Treat competent-cell strain as part of the method for multi-fragment or low-copy constructs	572
+in-fusion-cloning	24	Reuse the overlap design with another homologous-end assembly method when In-Fusion reagent is the bottleneck	592
+in-vivo-e-coli-assembly-iva-aqua	1	Add all required in-vivo assembly homology in PCR primer tails	145
+in-vivo-e-coli-assembly-iva-aqua	2	Move the physical seam while preserving the exact final sequence	165
+in-vivo-e-coli-assembly-iva-aqua	3	Switch between asymmetric and symmetric primer homology to rescue sequence-specific failures	185
+in-vivo-e-coli-assembly-iva-aqua	4	Encode a short insertion directly in the primer-defined homology	205
+in-vivo-e-coli-assembly-iva-aqua	5	Split a longer insertion across both primers before promoting it to a separate fragment	225
+in-vivo-e-coli-assembly-iva-aqua	6	Represent a deletion as direct joining of the retained flanks	245
+in-vivo-e-coli-assembly-iva-aqua	7	Encode a point mutation in the homology rather than performing a separate SDM workflow	265
+in-vivo-e-coli-assembly-iva-aqua	8	Combine insertion, deletion, mutation and subcloning operations in one IVA reaction	285
+in-vivo-e-coli-assembly-iva-aqua	9	Amplify vector and insert in the same tube when PCR compatibility permits	305
+in-vivo-e-coli-assembly-iva-aqua	10	Restriction-linearize a vector that cannot be PCR-amplified	325
+in-vivo-e-coli-assembly-iva-aqua	11	Use DpnI conditionally to remove methylated source plasmids	345
+in-vivo-e-coli-assembly-iva-aqua	12	Use a second PCR to dilute parent plasmid when minimizing auxiliary enzymes matters	365
+in-vivo-e-coli-assembly-iva-aqua	13	Use genetic selection to suppress parental templates when source plasmids cannot survive	385
+in-vivo-e-coli-assembly-iva-aqua	14	Treat competent-cell performance as an assembly reagent variable	405
+in-vivo-e-coli-assembly-iva-aqua	15	Do not assume electroporation is automatically superior to chemical transformation	425
+in-vivo-e-coli-assembly-iva-aqua	16	Use an iVEC-optimized host when host repair activity is the limiting layer	445
+in-vivo-e-coli-assembly-iva-aqua	17	Avoid XthA-deficient hosts when relying on ordinary blunt/duplex in-vivo assembly	465
+in-vivo-e-coli-assembly-iva-aqua	18	Treat RarA as an additional host-state contributor rather than a replacement for the XthA model	485
+in-vivo-e-coli-assembly-iva-aqua	19	Merge or primer-encode very short fragments that are vulnerable to intracellular degradation	505
+in-vivo-e-coli-assembly-iva-aqua	20	Move closely spaced modification sites so the inter-edit fragment is not the weakest molecule	525
+in-vivo-e-coli-assembly-iva-aqua	21	Reduce one-pot fragment count or build hierarchically when the assembly graph becomes the bottleneck	545
+in-vivo-e-coli-assembly-iva-aqua	22	Reuse a common homology grammar across many destination vectors or inserts	565
+in-vivo-e-coli-assembly-iva-aqua	23	Use direct assembly for combinatorial libraries only when population coverage is explicitly modeled	585
+in-vivo-e-coli-assembly-iva-aqua	24	Switch to a defined in-vitro homology method when host-state uncertainty is the dominant risk	605
+ligase-cycling-reaction-lcr	1	Put assembly order in bridging oligos instead of fragment overlaps	135
+ligase-cycling-reaction-lcr	2	Rewire the same physical parts by changing only the BO set	155
+ligase-cycling-reaction-lcr	3	Move a fragment boundary to create a unique, well-behaved BO half	175
+ligase-cycling-reaction-lcr	4	Add 5′ phosphates by T4 PNK when existing primers were ordered unphosphorylated	195
+ligase-cycling-reaction-lcr	5	Order 5′-phosphorylated PCR primers to remove a phosphorylation handling step	215
+ligase-cycling-reaction-lcr	6	Preserve a verified restriction fragment instead of re-amplifying it	235
+ligase-cycling-reaction-lcr	7	Split a PCR-resistant long part into smaller exact fragments	255
+ligase-cycling-reaction-lcr	8	Keep a very short part as its own LCR fragment when exonuclease methods would threaten it	275
+ligase-cycling-reaction-lcr	9	Embed an oligo-scale sequence in a PCR primer when fragment count is the real bottleneck	295
+ligase-cycling-reaction-lcr	10	Encode mutations in the DNA fragments—not only in the BO	315
+ligase-cycling-reaction-lcr	11	Represent a deletion by making the retained flanks separate LCR parts	335
+ligase-cycling-reaction-lcr	12	Represent a large insertion as an independent LCR part	355
+ligase-cycling-reaction-lcr	13	Optimize the BO set globally for crosstalk rather than designing seams independently	375
+ligase-cycling-reaction-lcr	14	Avoid assuming the strongest/highest-Tm BOs are best	395
+ligase-cycling-reaction-lcr	15	Do not add DMSO or betaine as generic LCR 'helpers' without evidence	415
+ligase-cycling-reaction-lcr	16	Reduce vector molarity when vector self-recovery dominates background	435
+ligase-cycling-reaction-lcr	17	Design a dropout or split-selection feature to make misassembly visible	455
+ligase-cycling-reaction-lcr	18	Move repeated sequences away from fragment ends	475
+ligase-cycling-reaction-lcr	19	Use a more stable propagation host when repeats recombine after correct LCR	495
+ligase-cycling-reaction-lcr	20	Use electroporation when correct LCR product is present but chemical transformation is limiting	515
+ligase-cycling-reaction-lcr	21	Remove or dilute inhibitory reaction carryover before blaming the ligase	535
+ligase-cycling-reaction-lcr	22	Use hierarchy when BO network complexity or repeated termini defeat one-pot assembly	555
+ligase-cycling-reaction-lcr	23	Treat thermostable ligase identity and mismatch fidelity as a design variable	575
+ligase-cycling-reaction-lcr	24	Switch to another assembly method when BO/phosphorylation overhead adds no unique route value	595
+master-ligation-methylation-assisted-tailorable-ends	1	Use a universal methylated second-round primer to amortize modified-oligo cost	138
+master-ligation-methylation-assisted-tailorable-ends	2	Use directly methylated fragment-specific primers when avoiding a second PCR matters more than oligo cost	158
+master-ligation-methylation-assisted-tailorable-ends	3	Move the assembly seam to choose a safer 4-nt overhang without changing the final sequence	178
+master-ligation-methylation-assisted-tailorable-ends	4	Assign globally unique non-palindromic 4-nt overhangs across one assembly round	198
+master-ligation-methylation-assisted-tailorable-ends	5	Use methylated adapters to convert sequence-verified restriction fragments without re-PCR	218
+master-ligation-methylation-assisted-tailorable-ends	6	Use the adapter to remove an unwanted conventional restriction scar while generating the final cohesive end	238
+master-ligation-methylation-assisted-tailorable-ends	7	Demethylate large restriction-fragment subclones before MspJI processing	258
+master-ligation-methylation-assisted-tailorable-ends	8	PCR-regenerate a fragment to erase methylation when special-host propagation is harder than amplification	278
+master-ligation-methylation-assisted-tailorable-ends	9	Use different conventional release enzymes for different verified fragments	298
+master-ligation-methylation-assisted-tailorable-ends	10	Sequence-verify large subfragments before hierarchy instead of trusting one giant PCR-derived assembly	318
+master-ligation-methylation-assisted-tailorable-ends	11	Use a balanced hierarchy instead of forcing the largest possible one-pot ligation	338
+master-ligation-methylation-assisted-tailorable-ends	12	Engineer an intermediate release site at subclone-vector termini before the first assembly round	358
+master-ligation-methylation-assisted-tailorable-ends	13	Treat MspJI activator as required reaction inventory, not an optional accessory	378
+master-ligation-methylation-assisted-tailorable-ends	14	Do not add excess MspJI reflexively when cleavage is incomplete	398
+master-ligation-methylation-assisted-tailorable-ends	15	Reduce digestion time/enzyme/activator when nonmethylated DNA is being cut	418
+master-ligation-methylation-assisted-tailorable-ends	16	Treat source 5mC/5hmC provenance as a pre-experiment failure predictor	438
+master-ligation-methylation-assisted-tailorable-ends	17	Use an MspJI-family alternative only after recompiling recognition context and cleavage geometry	458
+master-ligation-methylation-assisted-tailorable-ends	18	Use Golden Gate for domesticated small modules and MASTER only where internal Type IIS sites become expensive	478
+master-ligation-methylation-assisted-tailorable-ends	19	Use MetClo when methylation is more useful for protecting Type IIS sites than for generating ends	498
+master-ligation-methylation-assisted-tailorable-ends	20	Use PSA when positive selection of long pairwise intermediates matters more than procedural simplicity	518
+master-ligation-methylation-assisted-tailorable-ends	21	Switch the final large-DNA join to Gibson or yeast assembly when ligation efficiency becomes the limiting layer	538
+master-ligation-methylation-assisted-tailorable-ends	22	Design the final propagation host/vector separately from the assembly chemistry	558
+master-ligation-methylation-assisted-tailorable-ends	23	Validate cleavage coordinates explicitly because notation conventions can differ	578
+master-ligation-methylation-assisted-tailorable-ends	24	Use exact methylation-aware simulation before treating MASTER as “sequence-independent”	598
+metclo-methylase-assisted-hierarchical-type-iis	1	Reuse an existing BsaI Golden Gate/MoClo part library instead of reformatting every donor	165
+metclo-methylase-assisted-hierarchical-type-iis	2	Choose BsaI when ecosystem compatibility is more valuable than minimizing internal-site frequency	185
+metclo-methylase-assisted-hierarchical-type-iis	3	Choose LguI when internal-site domestication is the dominant cost	205
+metclo-methylase-assisted-hierarchical-type-iis	4	Choose the Start/Middle/End acceptor from the *next* assembly step, not just the current one	225
+metclo-methylase-assisted-hierarchical-type-iis	5	Reprepare an accidentally unmethylated acceptor instead of rebuilding its sequence	245
+metclo-methylase-assisted-hierarchical-type-iis	6	Reprepare an accidentally methylated donor in ordinary E. coli	265
+metclo-methylase-assisted-hierarchical-type-iis	7	Batch-qualify frequently used methylated acceptors as inventory	285
+metclo-methylase-assisted-hierarchical-type-iis	8	Verify methylation state with a diagnostic digest before consuming valuable donor libraries	305
+metclo-methylase-assisted-hierarchical-type-iis	9	Domesticate only the single Type IIS enzyme used by the chosen MetClo branch	325
+metclo-methylase-assisted-hierarchical-type-iis	10	Move a fragment boundary before recoding a biologically constrained internal Type IIS site	345
+metclo-methylase-assisted-hierarchical-type-iis	11	Build a MetClo acceptor whose inner overhangs match an external library grammar	365
+metclo-methylase-assisted-hierarchical-type-iis	12	Use pMetBP/MetClo-derived entry vectors to extend an EcoFlex library without rebuilding EcoFlex hierarchy	385
+metclo-methylase-assisted-hierarchical-type-iis	13	Use low-copy/BAC-like backbones once intermediate size becomes a propagation problem	405
+metclo-methylase-assisted-hierarchical-type-iis	14	Treat large-product transformation as a separate bottleneck from assembly chemistry	425
+metclo-methylase-assisted-hierarchical-type-iis	15	Use a balanced hierarchy instead of linear addition when overall depth can be reduced	445
+metclo-methylase-assisted-hierarchical-type-iis	16	Use linear addition when one repeatedly extended intermediate is more practical than a balanced tree	465
+metclo-methylase-assisted-hierarchical-type-iis	17	Use in-vitro M.Osp807II methylation when the special propagation strain is the operational bottleneck	485
+metclo-methylase-assisted-hierarchical-type-iis	18	Upgrade to UniClo when internal BsaI sites in the payload—not hierarchy—are the real blocker	505
+metclo-methylase-assisted-hierarchical-type-iis	19	Upgrade to UniClo when hierarchy scars are biologically unacceptable	525
+metclo-methylase-assisted-hierarchical-type-iis	20	Use ordinary Golden Gate for single-round builds when no future release is needed	545
+metclo-methylase-assisted-hierarchical-type-iis	21	Alternate antibiotic backbones deliberately when residual parent/intermediate background can survive	565
+metclo-methylase-assisted-hierarchical-type-iis	22	Keep LacZα/dropout screening as triage, not proof of correct hierarchy	585
+metclo-methylase-assisted-hierarchical-type-iis	23	Preserve verified MetClo intermediates but switch the final join to Gibson/yeast/TAR when large-DNA transformation dominates	605
+metclo-methylase-assisted-hierarchical-type-iis	24	Treat methylation state as an explicit field in plasmid inventory and software	625
+nimble-cloning	1	Convert a frequently reused vector to NC format once	347
+nimble-cloning	2	Domesticate SfiI sites during vector conversion, not during every build	369
+nimble-cloning	3	Start new NC families from an already SfiI-free backbone	391
+nimble-cloning	4	Use direct adapter-tailed PCR when no reusable intermediate is needed	413
+nimble-cloning	5	Create one verified entry clone and reuse it across destinations	435
+nimble-cloning	6	Build the entry clone by TA capture when the PCR product is already compatible	457
+nimble-cloning	7	Build the entry clone by Gibson/HiFi using the NC adapters	479
+nimble-cloning	8	Make entry and destination antibiotic markers different	501
+nimble-cloning	9	If the insert contains SfiI, pre-linearize the destination and switch chemistry	523
+nimble-cloning	10	Use scarless Nimble when the fixed adapters are biologically unacceptable	545
+nimble-cloning	11	Keep the standard adapters when they are biologically neutral	567
+nimble-cloning	12	Split a difficult long amplicon into several Nimble fragments	589
+nimble-cloning	13	Move internal fragment seams without changing the NC vector interface	611
+nimble-cloning	14	Do not over-shortcut multi-fragment reaction time	633
+nimble-cloning	15	Recognize GGCC-mediated vector self-ligation as a specific failure mode	655
+nimble-cloning	16	Use inverted NC frames to build hairpin constructs from one PCR product	677
+nimble-cloning	17	Use distinct NC adapter pairs for multi-site routing	699
+nimble-cloning	18	Use ccdB as the primary empty-vector suppressor	721
+nimble-cloning	19	Avoid F′ strains when relying on ccdB counterselection	743
+nimble-cloning	20	Use public pNC destinations instead of rebuilding an existing architecture	765
+nimble-cloning	21	Convert a viral vector to NC format when target sequences change repeatedly	787
+nimble-cloning	22	Treat SfiI methylation state as a pre-experiment variable	809
+nimble-cloning	23	Treat T5 exposure as a controlled variable, not “more is better”	831
+nimble-cloning	24	Preserve the NC inventory but switch method when Nimble's standardized grammar is no longer advantageous	853
+overlap-extension-pcr-soe-pcr	1	Add all required fusion homology in the internal primer tails	131
+overlap-extension-pcr-soe-pcr	2	Move the physical seam away from a bad biological boundary while preserving the same final sequence	151
+overlap-extension-pcr-soe-pcr	3	Encode a point substitution directly in the complementary internal primers	171
+overlap-extension-pcr-soe-pcr	4	Represent a deletion as a new junction between retained flanks	191
+overlap-extension-pcr-soe-pcr	5	Encode a short insertion or linker inside the overlap	211
+overlap-extension-pcr-soe-pcr	6	Promote a large insertion from 'primer tail' to an independent third fragment	231
+overlap-extension-pcr-soe-pcr	7	Use a two-phase fusion reaction: first make full-length templates, then amplify them	251
+overlap-extension-pcr-soe-pcr	8	Balance unequal primary fragments by molecule count rather than equal mass	271
+overlap-extension-pcr-soe-pcr	9	Use asymmetric overlap-extension PCR when one strand or wild-type template dominates	291
+overlap-extension-pcr-soe-pcr	10	Use a combined/single-tube OE-PCR when intermediate purification is the main burden	311
+overlap-extension-pcr-soe-pcr	11	Use nested outer primers to rescue a weak full-length fusion from a noisy background	331
+overlap-extension-pcr-soe-pcr	12	Gel-purify only when wrong primary products are credible fusion substrates	351
+overlap-extension-pcr-soe-pcr	13	Split a long difficult amplicon into shorter pieces and reassemble it	371
+overlap-extension-pcr-soe-pcr	14	Use simultaneous multi-fragment SOE when several seams can be made orthogonal	391
+overlap-extension-pcr-soe-pcr	15	Use hierarchy when one-pot multi-fragment fusion becomes ambiguous	411
+overlap-extension-pcr-soe-pcr	16	Use improved overlap-extension PCR when several large insertions/deletions/substitutions must be introduced in one construct	431
+overlap-extension-pcr-soe-pcr	17	Use a long-insertion/deletion OE variant instead of synthesizing extreme primers	451
+overlap-extension-pcr-soe-pcr	18	Use whole-plasmid overlap-extension cloning when the insert can act as a pair of megaprimers	471
+overlap-extension-pcr-soe-pcr	19	Use inverse-fusion PCR when vector and insert can be fused through complementary PCR ends	491
+overlap-extension-pcr-soe-pcr	20	Put Gateway attB sequences on the outer fusion primers and skip a separate adapter-PCR step	511
+overlap-extension-pcr-soe-pcr	21	Capture an OE-PCR product directly into a Gateway-compatible overlap-cloning vector	531
+overlap-extension-pcr-soe-pcr	22	Build the next assembly method's homology or restriction interface into the outer fusion primers	551
+overlap-extension-pcr-soe-pcr	23	Use OE-PCR to create only the difficult local block, then preserve the rest of a verified plasmid	571
+overlap-extension-pcr-soe-pcr	24	Use OE-PCR for variant libraries only when overlaps remain invariant across the library	591
+pairwise-selection-assembly-psa	1	Design the whole binary assembly tree before creating activation-tagged leaf fragments	172
+pairwise-selection-assembly-psa	2	Move leaf boundaries to obtain safer 4-nt junctions without changing the final sequence	192
+pairwise-selection-assembly-psa	3	Exclude junctions that equal the constant vector overhangs before any wet-lab work	212
+pairwise-selection-assembly-psa	4	Use selective phosphatase rescue when a vector-overhang collision cannot be redesigned	232
+pairwise-selection-assembly-psa	5	Exclude palindromic overhangs even when they do not match vector ends	252
+pairwise-selection-assembly-psa	6	Apply modern empirical ligase-fidelity matrices to the historical PSA junction grammar	272
+pairwise-selection-assembly-psa	7	Use RecA blocking on every fragment, not only fragments already known to contain internal sites	292
+pairwise-selection-assembly-psa	8	Treat the RecA blocking oligos as reusable universal infrastructure	312
+pairwise-selection-assembly-psa	9	Audit M.SssI and SAM before blaming BsmBI/BtgZI for internal fragmentation	332
+pairwise-selection-assembly-psa	10	Audit RecA/ATPγS blocking when the activation-tag sites fail to cut	352
+pairwise-selection-assembly-psa	11	Heat-inactivate L and R restriction enzymes before combining fragments for ligation	372
+pairwise-selection-assembly-psa	12	Size-purify only the pairings that fail selection rather than purifying every fragment routinely	392
+pairwise-selection-assembly-psa	13	Use culture-level dual selection when it works, then fall back to plates only for failed pairs	412
+pairwise-selection-assembly-psa	14	Treat antibiotic stock quality as part of assembly chemistry	432
+pairwise-selection-assembly-psa	15	Alternate CK and TS vector states explicitly to preserve selection at every level	452
+pairwise-selection-assembly-psa	16	Switch to BAC/single-copy PSA vectors before high-copy propagation becomes unstable	472
+pairwise-selection-assembly-psa	17	Separate large-DNA transformation failure from PSA pairing failure	492
+pairwise-selection-assembly-psa	18	Step back to the last sequence-verified ancestor instead of repairing a mutated large intermediate in place	512
+pairwise-selection-assembly-psa	19	Sequence checkpoint intermediates even though pair selection is highly stringent	532
+pairwise-selection-assembly-psa	20	Use low-copy vectors and structural assays together for large intermediates	552
+pairwise-selection-assembly-psa	21	Reconstruct PSA vectors with current origins/markers when legacy pCK/pTS plasmids are unavailable	572
+pairwise-selection-assembly-psa	22	Generalize vector-encoded traits only after validating new activation-tag transcription logic	592
+pairwise-selection-assembly-psa	23	Use PSA only for higher hierarchy levels when leaf-module construction is easier by another method	612
+pairwise-selection-assembly-psa	24	Switch away from PSA when sequence independence is valuable but selection infrastructure is no longer the limiting problem	632
+pipe-cloning-polymerase-incomplete-primer-extension	1	Put all destination homology in the insert-primer tails	102
+pipe-cloning-polymerase-incomplete-primer-extension	2	Reuse one vector-primer pair across many unrelated inserts	122
+pipe-cloning-polymerase-incomplete-primer-extension	3	Build N- or C-terminal truncation series by changing only boundary primers	142
+pipe-cloning-polymerase-incomplete-primer-extension	4	Use DpnI only when parental-vector survival is a real background path	162
+pipe-cloning-polymerase-incomplete-primer-extension	5	Exploit different selectable markers between source template and destination	182
+pipe-cloning-polymerase-incomplete-primer-extension	6	Keep clean PCR products unpurified when throughput matters	202
+pipe-cloning-polymerase-incomplete-primer-extension	7	Purify only when wrong PCR products inherit functional overlap	222
+pipe-cloning-polymerase-incomplete-primer-extension	8	Balance vector and insert by molecule count instead of equal mass	242
+pipe-cloning-polymerase-incomplete-primer-extension	9	Move the physical insert boundary while preserving the same final protein	262
+pipe-cloning-polymerase-incomplete-primer-extension	10	Fold point mutations into the PIPE primer	282
+pipe-cloning-polymerase-incomplete-primer-extension	11	Represent a deletion by choosing new retained boundaries	302
+pipe-cloning-polymerase-incomplete-primer-extension	12	Put short insertions or tags in primer tails	322
+pipe-cloning-polymerase-incomplete-primer-extension	13	Promote long insertions to separate PIPE fragments	342
+pipe-cloning-polymerase-incomplete-primer-extension	14	Split a difficult vector PCR into multiple vector fragments	362
+pipe-cloning-polymerase-incomplete-primer-extension	15	Preserve an unamplified backbone by switching from PIPE to RF cloning	382
+pipe-cloning-polymerase-incomplete-primer-extension	16	Preserve a verified backbone by switching only the final assembly chemistry	402
+pipe-cloning-polymerase-incomplete-primer-extension	17	Use high-fidelity polymerase when amplified sequence will remain in the final construct	422
+pipe-cloning-polymerase-incomplete-primer-extension	18	Use a parent-specific selectable-marker mismatch to simplify multi-fragment vector rebuilding	442
+pipe-cloning-polymerase-incomplete-primer-extension	19	Treat PCR end-generation behavior as a polymerase/protocol variable	462
+pipe-cloning-polymerase-incomplete-primer-extension	20	Do not add a final-extension step automatically if the workflow relies on incomplete products	482
+pipe-cloning-polymerase-incomplete-primer-extension	21	Use multi-fragment PIPE only when every terminal pairing is globally unique	502
+pipe-cloning-polymerase-incomplete-primer-extension	22	Use PIPE as a low-bottleneck capture step for variant panels, but track transformation coverage	522
+pipe-cloning-polymerase-incomplete-primer-extension	23	Separate assembly failure from insert toxicity or instability	542
+pipe-cloning-polymerase-incomplete-primer-extension	24	Switch away from PIPE when deterministic end generation adds more value than enzyme-free simplicity	562
+polymerase-cycling-assembly-pca	1	Optimize overlap Tm, not equal oligo length	185
+polymerase-cycling-assembly-pca	2	Move boundaries away from unintended 3′-extendable matches	205
+polymerase-cycling-assembly-pca	3	Synonymously recode a coding region to rescue assembly thermodynamics	225
+polymerase-cycling-assembly-pca	4	Partition a large target into independently assembled blocks	245
+polymerase-cycling-assembly-pca	5	Keep assembly and amplification as separate stages	265
+polymerase-cycling-assembly-pca	6	Use block-specific outer primers as a rescue selector	285
+polymerase-cycling-assembly-pca	7	Selectively purify only high-risk oligos	305
+polymerase-cycling-assembly-pca	8	Do not assume all oligos must be purified	325
+polymerase-cycling-assembly-pca	9	Pre-ligate oligos before PCA in very complex assemblies	345
+polymerase-cycling-assembly-pca	10	Use mismatch-specific nuclease correction after assembly	365
+polymerase-cycling-assembly-pca	11	Use MutS-based mismatch depletion as an alternative error layer	385
+polymerase-cycling-assembly-pca	12	Repair an otherwise correct PCA clone by site-directed mutagenesis	405
+polymerase-cycling-assembly-pca	13	Rebuild only the block carrying clustered oligo errors	425
+polymerase-cycling-assembly-pca	14	Use a high-fidelity polymerase, but diagnose oligo errors separately	445
+polymerase-cycling-assembly-pca	15	Limit assembly cycling once full-length templates are available	465
+polymerase-cycling-assembly-pca	16	Use touchdown or temperature-structured cycling when Tm heterogeneity cannot be designed away	485
+polymerase-cycling-assembly-pca	17	Rescue long full-length products with suppression thermo-interlaced PCR	505
+polymerase-cycling-assembly-pca	18	Add final cloning interfaces in the terminal synthesis oligos	525
+polymerase-cycling-assembly-pca	19	Make sequence-verified PCA synthons reusable inventory	545
+polymerase-cycling-assembly-pca	20	Join verified PCA blocks with another assembly chemistry	565
+polymerase-cycling-assembly-pca	21	Use PCA to build an entire small plasmid, then circularize by a separate operation	585
+polymerase-cycling-assembly-pca	22	Encode combinatorial variation by swapping only selected oligos	605
+polymerase-cycling-assembly-pca	23	Use nonredundant degenerate codons for designed protein libraries	625
+polymerase-cycling-assembly-pca	24	Screen the full oligo pool computationally before ordering	645
+recombineering_lambda-red-recet	1	Use an ssDNA oligo for small edits instead of building a selectable dsDNA cassette	141
+recombineering_lambda-red-recet	2	Choose the lagging-strand-targeting oligo orientation	161
+recombineering_lambda-red-recet	3	Redesign the mismatch so host MMR does not erase the edit	181
+recombineering_lambda-red-recet	4	Suppress mismatch repair transiently rather than committing to a permanent mutator host	201
+recombineering_lambda-red-recet	5	Protect vulnerable donor ends with phosphorothioate bonds	221
+recombineering_lambda-red-recet	6	Add homology arms in PCR primers instead of synthesizing a custom dsDNA donor	241
+recombineering_lambda-red-recet	7	Use an FRT-flanked selectable cassette, then FLP-excise it	261
+recombineering_lambda-red-recet	8	Use galK positive/negative selection for a scarless subtle BAC edit	281
+recombineering_lambda-red-recet	9	Use CRISPR/Cas cleavage as counterselection for markerless recombineering	301
+recombineering_lambda-red-recet	10	Encode a CRISPR-escape change in the donor before running counterselection	321
+recombineering_lambda-red-recet	11	Retrieve a large genomic/BAC region onto a plasmid by gap repair	341
+recombineering_lambda-red-recet	12	Use gap repair to edit a plasmid by replacing a deliberately created gap	361
+recombineering_lambda-red-recet	13	Use RecET when efficient linear DNA assembly/capture is the real problem	381
+recombineering_lambda-red-recet	14	Use a temperature-sensitive Red helper plasmid when easy curing matters	401
+recombineering_lambda-red-recet	15	Use an integrated/prophage Red system when reproducible high competence is more valuable than portability	421
+recombineering_lambda-red-recet	16	Move homology arms away from repeats rather than lengthening them blindly	441
+recombineering_lambda-red-recet	17	Make a large deletion with a bridging oligo rather than constructing a long donor	461
+recombineering_lambda-red-recet	18	Combine a selectable first step with a scarless second 'hit-and-fix' step	481
+recombineering_lambda-red-recet	19	Use MAGE when the goal is a combinatorial population, not one clonal genotype	501
+recombineering_lambda-red-recet	20	Use CRISPR counterselection to rescue a large oligo-mediated deletion	521
+recombineering_lambda-red-recet	21	Edit the BAC first, then transfer the validated large construct to the final system	541
+recombineering_lambda-red-recet	22	Treat plasmid copy number as a reason to edit a low-copy/BAC intermediate	560
+recombineering_lambda-red-recet	23	Use recombineering only for the difficult locus and conventional assembly for everything else	580
+recombineering_lambda-red-recet	24	Treat essentiality and operon polarity as pre-experiment design constraints, not post-failure explanations	600
+restriction-ligation-cloning	1	Add missing restriction sites in PCR primer tails	122
+restriction-ligation-cloning	2	Reuse one existing site and engineer only the missing second site	142
+restriction-ligation-cloning	3	Use different enzymes that generate compatible cohesive ends	162
+restriction-ligation-cloning	4	Deliberately use a non-recleavable compatible-end junction to lock the seam	182
+restriction-ligation-cloning	5	Use a Type IIS “body double” to create a conventional cohesive end while avoiding an internal Type IIP site	202
+restriction-ligation-cloning	6	Expand or replace a vector MCS with annealed oligos	222
+restriction-ligation-cloning	7	Use partial digestion to preserve an internal copy of an otherwise useful site	242
+restriction-ligation-cloning	8	Change the DNA methylation state instead of changing the restriction site	262
+restriction-ligation-cloning	9	Use sequential digestion when the best directional enzyme pair is chemically incompatible	282
+restriction-ligation-cloning	10	Prevent star activity instead of misdiagnosing off-target bands as a bad plasmid	302
+restriction-ligation-cloning	11	Dephosphorylate the vector only when self-ligation is a realistic background path	322
+restriction-ligation-cloning	12	Restore missing 5′ phosphates with T4 PNK or phosphorylated oligos/primers	342
+restriction-ligation-cloning	13	Keep one directional cohesive end and blunt only the other	361
+restriction-ligation-cloning	14	Convert both incompatible ends to blunt as a salvage route	381
+restriction-ligation-cloning	15	Fill in or chew back a restriction overhang to create a new end class	401
+restriction-ligation-cloning	16	Capture a difficult PCR product by TA cloning before restriction subcloning	421
+restriction-ligation-cloning	17	Preserve a verified restriction fragment instead of re-amplifying it	441
+restriction-ligation-cloning	18	Use inverse PCR to edit a vector when no unique restriction sites flank the region	461
+restriction-ligation-cloning	19	Use methylation-dependent template removal after inverse-PCR vector editing when applicable	481
+restriction-ligation-cloning	20	Separate incomplete digestion from star activity before changing the cloning design	501
+restriction-ligation-cloning	21	Treat ligase-buffer ATP and carryover contaminants as a reagent-state variable	521
+restriction-ligation-cloning	22	Use vector-only and ligation controls to localize background before redesigning the insert	541
+restriction-ligation-cloning	23	Change transformation host/mode when construct size or instability is the limiting layer	561
+restriction-ligation-cloning	24	Switch the final junction chemistry when restriction scars become the real constraint	581
+rf-cloning-megaprimer	1	Move the RF insertion seam to improve primer and megaprimer behavior	134
+rf-cloning-megaprimer	2	Preserve an already verified destination plasmid as the RF template	154
+rf-cloning-megaprimer	3	Limit secondary RF cycling when error propagation and declining performance become concerns	174
+rf-cloning-megaprimer	4	Purify the megaprimer when primary PCR produces competing products	194
+rf-cloning-megaprimer	5	Treat megaprimer-to-plasmid stoichiometry as a real design variable	214
+rf-cloning-megaprimer	6	Use DpnI only when the parent plasmid is methylated and selectable	234
+rf-cloning-megaprimer	7	Deliberately Dam-methylate a parent plasmid when DpnI cleanup is otherwise unavailable	254
+rf-cloning-megaprimer	8	Replace DpnI dependence with ccdB counterselection when the vector architecture supports it	274
+rf-cloning-megaprimer	9	Use higher-efficiency competent cells when RF product exists but colony recovery is limiting	294
+rf-cloning-megaprimer	10	Separate transformation efficiency from cloning efficiency with an intact-plasmid benchmark	314
+rf-cloning-megaprimer	11	Fold multiple point mutations into the RF megaprimer instead of serial mutagenesis	334
+rf-cloning-megaprimer	12	Combine deletion and insertion in the same RF redesign	354
+rf-cloning-megaprimer	13	Parallel-clone one insert into a vector family when the target interfaces can be standardized	374
+rf-cloning-megaprimer	14	Assemble several components simultaneously only when their megaprimer relationships are unambiguous	394
+rf-cloning-megaprimer	15	Switch a failed classical RF reaction to RAM while reusing the same megaprimer	414
+rf-cloning-megaprimer	16	Use RAM overlap design to suppress repeated-sequence artifacts	434
+rf-cloning-megaprimer	17	Switch long-insert RF builds to EMP when linear amplification becomes the bottleneck	454
+rf-cloning-megaprimer	18	Use QuickStep when megaprimer self-annealing/linear amplification is the dominant RF weakness	474
+rf-cloning-megaprimer	19	Use PTO-QuickStep when asymmetric-megaprimer preparation is the main burden	494
+rf-cloning-megaprimer	20	Use MEGAWHOP when replacing a homologous region rather than inserting at a novel point	514
+rf-cloning-megaprimer	21	Transfer a random-mutagenesis library by MEGAWHOP when preserving variant diversity is more important than point insertion	534
+rf-cloning-megaprimer	22	Use a local ccdB replacement architecture to make clone screening deterministic	554
+rf-cloning-megaprimer	23	Switch to Gibson/HiFi or restriction-linearized assembly when whole-plasmid extension is the irreducible RF bottleneck	574
+rf-cloning-megaprimer	24	Use RF-Cloning.org for primer geometry, but independently validate modern PCR and final sequence	594
+site-directed-mutagenesis	1	Switch complementary QuikChange primers to partially overlapping primers	143
+site-directed-mutagenesis	2	Switch to non-overlapping back-to-back inverse-PCR mutagenesis	163
+site-directed-mutagenesis	3	Lower parental-template burden when wild-type colonies dominate	183
+site-directed-mutagenesis	4	Verify parental-template methylation before relying on DpnI	203
+site-directed-mutagenesis	5	Encode a deletion by flanking it with back-to-back primers	223
+site-directed-mutagenesis	6	Split a moderate insertion between both 5′ primer tails	243
+site-directed-mutagenesis	7	Promote a long insertion from 'mutagenesis tail' to 'assembly fragment'	263
+site-directed-mutagenesis	8	Mutate only a local subfragment and swap it back into an unamplified backbone	283
+site-directed-mutagenesis	9	Split a large plasmid into two overlapping PCR fragments	303
+site-directed-mutagenesis	10	Reuse standard complementary mutagenic primers in a Gibson-style two-fragment workflow	323
+site-directed-mutagenesis	11	Use REPLACR-style in-vivo recombination to circularize a mutant PCR product	343
+site-directed-mutagenesis	12	Use SLIM/ligase-independent inverse PCR when ligase dependency is undesirable	363
+site-directed-mutagenesis	13	Encode several distant mutations in separate fragments and assemble them once	383
+site-directed-mutagenesis	14	Use MISO mutagenesis for multiple sequence changes without serial cloning	403
+site-directed-mutagenesis	15	Use Golden Mutagenesis for multi-site or saturation libraries	423
+site-directed-mutagenesis	16	Use optimized degenerate codons instead of defaulting to NNK/NNS	443
+site-directed-mutagenesis	17	Use defined oligo pools when exact variant representation matters more than cheapest synthesis	463
+site-directed-mutagenesis	18	Treat scanning mutagenesis as a batch primer-design problem	483
+site-directed-mutagenesis	19	Use a two-fragment PCR + Gibson workflow for high-throughput scanning	503
+site-directed-mutagenesis	20	Use a restriction-fragment swap to protect a large verified backbone	523
+site-directed-mutagenesis	21	Distinguish 'PCR succeeded' from 'circularization succeeded'	543
+site-directed-mutagenesis	22	Use less plasmid PCR by combining mutagenesis with the next cloning step	563
+site-directed-mutagenesis	23	Escalate validation with amplified plasmid fraction, not just mutation complexity	583
+site-directed-mutagenesis	24	Treat mutant toxicity/instability as a separate failure layer	603
+slic-lic	1	Switch from classical LIC to SLIC when the overlap cannot satisfy the nucleotide-depleted LIC grammar	120
+slic-lic	2	Prefer classical LIC when a standardized reusable vector grammar is more valuable than arbitrary junctions	140
+slic-lic	3	Add all required homology in PCR primer tails	160
+slic-lic	4	Convert an arbitrary vector into a reusable LIC recipient	180
+slic-lic	5	Restriction-linearize the vector to preserve a large verified backbone	200
+slic-lic	6	Inverse-PCR linearize when the vector has no suitable unique restriction site	220
+slic-lic	7	Move the seam away from terminal hairpins or repeated homology	240
+slic-lic	8	Use thermo-regulated one-step SLIC for secondary-structure-prone ends	260
+slic-lic	9	Use attenuated T4 DNA polymerase Y320A when wild-type exonuclease is too aggressive	280
+slic-lic	10	Use one-step SLIC to eliminate separate vector/insert processing and annealing operations	300
+slic-lic	11	Remove residual PCR dNTPs before T4 exonuclease processing	320
+slic-lic	12	Use incomplete PCR (iPCR) to generate SLIC-ready single-stranded ends without T4 treatment	340
+slic-lic	13	Use mixed/heterostagger PCR to generate complementary recessed ends	360
+slic-lic	14	Use PIPE when polymerase-incomplete primer extension can create the cloning interface directly	380
+slic-lic	15	Embed a small DNA element directly in a primer instead of making it a separate fragment	400
+slic-lic	16	Fold point mutagenesis into the SLIC overlap	420
+slic-lic	17	Split a difficult long fragment into multiple easier PCRs	440
+slic-lic	18	Preassemble small or awkward fragments by SOE-PCR before SLIC	460
+slic-lic	19	Use a dropout or stuffer region to make vector linearization self-verifying	480
+slic-lic	20	Reuse one LIC ORF across solubility-tag and coexpression vectors	500
+slic-lic	21	Do not add RecA routinely unless the chosen SLIC protocol demonstrates a need	520
+slic-lic	22	Switch to Gibson/HiFi when host repair of gaps becomes the weak link	540
+slic-lic	23	Switch to TEDA or SLiCE when T4 polymerase inventory or chew-back control is the bottleneck	560
+slic-lic	24	Bypass SLIC/LIC entirely when direct in-vivo assembly already solves the homology problem	580
+slice-seamless-ligation-cloning-extract	1	Add SLiCE homology directly in PCR primer tails	116
+slice-seamless-ligation-cloning-extract	2	Move the seam while keeping the final sequence invariant	136
+slice-seamless-ligation-cloning-extract	3	Restriction-linearize a verified backbone instead of whole-vector PCR	156
+slice-seamless-ligation-cloning-extract	4	PCR-linearize when the restriction map is the only blocker	176
+slice-seamless-ligation-cloning-extract	5	Cut near—not exactly at—the final junction and let SLiCE remove modest flanking heterology	196
+slice-seamless-ligation-cloning-extract	6	Prefer one-sided heterology to large heterology on both ends	216
+slice-seamless-ligation-cloning-extract	7	Stock validated restriction-linearized destination vectors	236
+slice-seamless-ligation-cloning-extract	8	Make extract from a common RecA-deficient laboratory strain instead of requiring PPY	256
+slice-seamless-ligation-cloning-extract	9	Switch to Red-enhanced extract when extract activity is the limiting layer	276
+slice-seamless-ligation-cloning-extract	10	Use validated Triton X-100 lysis when commercial lysis reagent is the inventory bottleneck	296
+slice-seamless-ligation-cloning-extract	11	Treat extract as a batch reagent and QC it before troubleshooting constructs	316
+slice-seamless-ligation-cloning-extract	12	Purify PCR only when competing products can become real SLiCE substrates	336
+slice-seamless-ligation-cloning-extract	13	Reduce small-fragment molar excess when tandem insertions appear	356
+slice-seamless-ligation-cloning-extract	14	Keep a short DNA element as an independent SLiCE fragment when primer synthesis is the harder problem	376
+slice-seamless-ligation-cloning-extract	15	Split a difficult long fragment into several easier PCR products	396
+slice-seamless-ligation-cloning-extract	16	Assemble several inserts in one SLiCE reaction instead of serial cloning	416
+slice-seamless-ligation-cloning-extract	17	Use batch SLiCE when many inserts share the same vector end grammar	436
+slice-seamless-ligation-cloning-extract	18	Directly subclone a chosen BAC fragment from a complex restriction digest	456
+slice-seamless-ligation-cloning-extract	19	Use stronger/Red-enhanced SLiCE for demanding large-fragment retrieval rather than only lengthening homology	476
+slice-seamless-ligation-cloning-extract	20	Fold site-directed mutagenesis into SLiP and preserve an unamplified backbone	496
+slice-seamless-ligation-cloning-extract	21	Represent insertions and deletions as fragment geometry within SLiP/SLiCE	516
+slice-seamless-ligation-cloning-extract	22	Stop the reaction rather than extending incubation when nuclease degradation is plausible	536
+slice-seamless-ligation-cloning-extract	23	Bypass SLiCE with direct in-vivo E. coli assembly when extract handling adds no value	556
+slice-seamless-ligation-cloning-extract	24	Switch to TEDA/Gibson/HiFi/SLIC when extract variability is the dominant risk	576
+ta-cloning-conventional-ligase	1	Use Taq directly when sequence fidelity and speed matter more than proofreading	133
+ta-cloning-conventional-ligase	2	Use high-fidelity PCR, then deliberately A-tail the purified product	153
+ta-cloning-conventional-ligase	3	Remove residual proofreading polymerase before post-PCR A-tailing	173
+ta-cloning-conventional-ligase	4	Extend the final extension when incomplete adenylation is the likely bottleneck	193
+ta-cloning-conventional-ligase	5	Redesign the PCR terminal base when sequence-dependent A addition is poor	213
+ta-cloning-conventional-ligase	6	Use a PIG-tail-type primer extension to improve adenylation when extra 5′ primer sequence is acceptable	233
+ta-cloning-conventional-ligase	7	Re-A-tail after gel purification when end state is uncertain	253
+ta-cloning-conventional-ligase	8	Purify away smaller PCR artifacts and primer dimers before ligation	273
+ta-cloning-conventional-ligase	9	Convert a favorite plasmid into a reusable T-vector	293
+ta-cloning-conventional-ligase	10	Prepare T-vector in batch and treat it as validated inventory	313
+ta-cloning-conventional-ligase	11	Use terminal transferase/ddTTP or Taq/dTTP-style chemistry to manufacture vector T overhangs	333
+ta-cloning-conventional-ligase	12	Use Universal TA cloning to capture blunt- or sticky-ended DNA, not only Taq PCR products	353
+ta-cloning-conventional-ligase	13	Make TA cloning directional with hemi-phosphorylation when orientation is worth the extra chemistry	373
+ta-cloning-conventional-ligase	14	Treat standard TA orientation as probabilistic, even in systems showing a bias	393
+ta-cloning-conventional-ligase	15	Design orientation-specific colony PCR instead of miniprepping many random clones	413
+ta-cloning-conventional-ligase	16	Use TA as a sequencing/capture intermediate, then excise the verified insert through flanking vector sites	433
+ta-cloning-conventional-ligase	17	Use flanking vector sites to re-orient an initially random TA insert in a final vector	453
+ta-cloning-conventional-ligase	18	Do not discard blue or pale-blue colonies automatically	473
+ta-cloning-conventional-ligase	19	Do not treat every white colony as the intended insert	493
+ta-cloning-conventional-ligase	20	Treat vector-only background as an end-quality problem before changing insert ratio	513
+ta-cloning-conventional-ligase	21	Treat ligase and ligase-buffer provenance as first-class TA reagents	533
+ta-cloning-conventional-ligase	22	Use molecule-aware insert:vector planning, but do not overfit one ratio	553
+ta-cloning-conventional-ligase	23	Treat long inserts as a separate recovery regime rather than scaling short-insert assumptions	573
+ta-cloning-conventional-ligase	24	Do not infer original library abundance from clone counts in mixed-amplicon TA libraries	593
+teda-t5-exonuclease-dependent-assembly	1	Add TEDA homology directly in PCR primer tails	142
+teda-t5-exonuclease-dependent-assembly	2	Move the physical seam while preserving the exact final construct	162
+teda-t5-exonuclease-dependent-assembly	3	Restriction-linearize a verified vector instead of PCR-amplifying the whole backbone	182
+teda-t5-exonuclease-dependent-assembly	4	Prefer blunt or 3′-overhang vector ends over 5′ overhangs when the restriction map allows	202
+teda-t5-exonuclease-dependent-assembly	5	Include the restriction-generated overhang inside the designed homology when useful	222
+teda-t5-exonuclease-dependent-assembly	6	Let controlled T5 processing remove modest nonhomologous vector-end sequence	242
+teda-t5-exonuclease-dependent-assembly	7	Reduce T5 exposure before increasing overlap length when over-digestion is plausible	262
+teda-t5-exonuclease-dependent-assembly	8	Standardize heat transfer, not just nominal temperature	282
+teda-t5-exonuclease-dependent-assembly	9	Use low-temperature T5 processing to slow chew-back and shorten the reaction	302
+teda-t5-exonuclease-dependent-assembly	10	Protect tiny inserts with 5′ phosphorothioates when ordinary T5 treatment would consume them	322
+teda-t5-exonuclease-dependent-assembly	11	Primer-encode an oligo-scale insert instead of exposing it as a standalone T5 substrate	342
+teda-t5-exonuclease-dependent-assembly	12	Promote larger insertions to ordinary dsDNA fragments rather than extreme primer tails	362
+teda-t5-exonuclease-dependent-assembly	13	Split a difficult long amplicon into easier fragments and reassemble them	382
+teda-t5-exonuclease-dependent-assembly	14	Use longer/more robust homology for multi-fragment assembly rather than copying single-fragment overlap rules	402
+teda-t5-exonuclease-dependent-assembly	15	Fold point mutations directly into TEDA assembly primers	422
+teda-t5-exonuclease-dependent-assembly	16	Represent deletions as new adjacency rather than a separate SDM chemistry	442
+teda-t5-exonuclease-dependent-assembly	17	Combine multiple mutations in one TEDA assembly when the fragment geometry remains tractable	462
+teda-t5-exonuclease-dependent-assembly	18	Treat insert:vector ratio as an optimization variable rather than maximizing insert excess	482
+teda-t5-exonuclease-dependent-assembly	19	Treat competent-cell preparation as part of the TEDA chemistry	502
+teda-t5-exonuclease-dependent-assembly	20	Do not assume electroporation is superior because its nominal plasmid efficiency is high	522
+teda-t5-exonuclease-dependent-assembly	21	Use programmable nuclease linearization when restriction sites are the only access problem	542
+teda-t5-exonuclease-dependent-assembly	22	Use a dropout or visible screening architecture to distinguish assembly chemistry from vector background	562
+teda-t5-exonuclease-dependent-assembly	23	Switch to Gibson/HiFi when host completion or exposed-ssDNA vulnerability is the weak layer	582
+teda-t5-exonuclease-dependent-assembly	24	Use DAPE when controlled overhang length—not minimalist reagent count—is the actual requirement	602
+topo-cloning	1	Add 3′-A overhangs after proofreading PCR instead of abandoning TA-TOPO	135
+topo-cloning	2	Use blunt TOPO directly for proofreading-polymerase products	155
+topo-cloning	3	Use directional TOPO when orientation screening is the real bottleneck	175
+topo-cloning	4	Put CACC only on the required forward primer	195
+topo-cloning	5	Redesign the reverse primer if it resembles the directional vector overhang	215
+topo-cloning	6	Remove 5′ phosphate modifications from TOPO-bound PCR products	235
+topo-cloning	7	Avoid bulky 5′ primer labels on the product intended for TOPO capture	255
+topo-cloning	8	Gel-purify long amplicons because smaller products can outcompete them	275
+topo-cloning	9	Switch to a long-insert TOPO workflow instead of forcing the standard kit	295
+topo-cloning	10	Minimize photochemical/nicking damage when purifying long DNA	315
+topo-cloning	11	Use a different TOPO vector for very short inserts in ccdB-based designs	335
+topo-cloning	12	Match ccdB-based TOPO vectors to a ccdB-sensitive cloning host	355
+topo-cloning	13	Avoid F′/ccdA hosts when ccdB is intended as positive selection for recombinants	375
+topo-cloning	14	Purify the PCR product when primer dimers or nonspecific bands exist	395
+topo-cloning	15	Remove or dilute inhibitory PCR additives before TOPO capture	415
+topo-cloning	16	Treat reaction pH as a hidden variable when raw PCR mix is used	435
+topo-cloning	17	Use TOPO capture as a sequence-verification intermediate before final assembly	455
+topo-cloning	18	Create a Gateway Entry clone by pENTR/D-TOPO instead of BP	475
+topo-cloning	19	Use pCR8/GW/TOPO when nondirectional capture is acceptable but Gateway Entry compatibility is valuable	495
+topo-cloning	20	Use TOPO vector architecture to optimize sequencing, not just cloning	515
+topo-cloning	21	Do not run the activated TOPO vector on a gel as if it were ordinary linear DNA	535
+topo-cloning	22	Separate cloning chemistry from insert toxicity or instability	555
+topo-cloning	23	Use Geng's cross-end compatibility result only as a rescue, not a default assumption	575
+topo-cloning	24	Switch away from TOPO when the capture intermediate adds no decision value	595
+user-cloning-uracil-excision	1	Add USER ends directly in PCR primer tails	122
+user-cloning-uracil-excision	2	Move the USER seam to obtain a better cohesive end without changing the final construct	142
+user-cloning-uracil-excision	3	Use a uracil-tolerant proofreading polymerase rather than sacrificing fidelity	162
+user-cloning-uracil-excision	4	PCR-linearize the vector for cassette-free USER assembly	182
+user-cloning-uracil-excision	5	Reuse one verified pre-linearized USER vector across many inserts	202
+user-cloning-uracil-excision	6	Convert a frequently reused vector to a permanent USER-compatible cassette once	222
+user-cloning-uracil-excision	7	Use simpleUSER-style nicking vector preparation when dual-enzyme vector preparation is the bottleneck	242
+user-cloning-uracil-excision	8	Use nicking cloning as a USER-adjacent bypass when dU primers/USER reagent are unavailable	262
+user-cloning-uracil-excision	9	Use USER fusion to assemble several PCR fragments in one reaction	282
+user-cloning-uracil-excision	10	Design the entire cohesive-end set globally rather than one seam at a time	302
+user-cloning-uracil-excision	11	Fold a point mutation directly into a USER seam	322
+user-cloning-uracil-excision	12	Represent a deletion as a new USER junction between retained flanks	342
+user-cloning-uracil-excision	13	Put short insertions in the USER primer; make larger insertions independent fragments	362
+user-cloning-uracil-excision	14	Use degenerate USER primers for combinatorial or site-saturation designs	382
+user-cloning-uracil-excision	15	Use USERec-style near-homology-independent recombination for gene-library construction	402
+user-cloning-uracil-excision	16	Assemble uracil-containing synthetic DNA fragments directly and bypass PCR	422
+user-cloning-uracil-excision	17	Couple USER assembly directly to genome integration when plasmid propagation is unnecessary	442
+user-cloning-uracil-excision	18	Use reusable modular USER expression-vector systems rather than redesigning every promoter/ORF/tag combination	462
+user-cloning-uracil-excision	19	Use optimized overhang sets for high-complexity assemblies rather than choosing ends ad hoc	482
+user-cloning-uracil-excision	20	Purify or remake a PCR when off-target products inherit functional USER ends	502
+user-cloning-uracil-excision	21	Choose Thermolabile USER II when enzyme removal by heat is strategically useful	522
+user-cloning-uracil-excision	22	Use Thermostable USER III when higher-temperature uracil processing solves a structure/temperature constraint	542
+user-cloning-uracil-excision	23	Treat standard USER, USER II and USER III as different end-chemistry reagents, not interchangeable brands	562
+user-cloning-uracil-excision	24	Switch to another assembly chemistry when specialized dU oligos/polymerase inventory adds no route value	582
+yeast-homologous-recombination-tar-cloning	1	Add yeast-recombination homology directly in PCR primer tails	158
+yeast-homologous-recombination-tar-cloning	2	Restriction-linearize a verified vector instead of whole-vector PCR	178
+yeast-homologous-recombination-tar-cloning	3	Inverse-PCR linearize the destination when restriction sites are poorly placed	198
+yeast-homologous-recombination-tar-cloning	4	Add a yeast-cloning cassette to make an ordinary bacterial vector assembleable in yeast	218
+yeast-homologous-recombination-tar-cloning	5	Bridge two unrelated DNA ends with synthetic recombination oligos	238
+yeast-homologous-recombination-tar-cloning	6	Use bridge oligos to add tags, restriction sites, or other short sequence while subcloning	258
+yeast-homologous-recombination-tar-cloning	7	Capture a large genomic region directly by TAR instead of PCR or library screening	278
+yeast-homologous-recombination-tar-cloning	8	Move TAR hooks into unique flanking sequence rather than using the biological boundary literally	298
+yeast-homologous-recombination-tar-cloning	9	Put the ARS on the TAR vector when the target region lacks a yeast-compatible origin	318
+yeast-homologous-recombination-tar-cloning	10	Use positive/negative selection to enrich target-positive TAR clones when NHEJ background dominates	338
+yeast-homologous-recombination-tar-cloning	11	Use one unique hook plus a common-repeat hook only when unique two-hook design is impractical	358
+yeast-homologous-recombination-tar-cloning	12	Pretreat genomic DNA with CRISPR/Cas near target boundaries before TAR capture	378
+yeast-homologous-recombination-tar-cloning	13	Strategically pre-fragment genomic DNA when exposing target ends helps capture	398
+yeast-homologous-recombination-tar-cloning	14	Preserve source DNA physically when target size—not sequence—is the limiting factor	418
+yeast-homologous-recombination-tar-cloning	15	Use a yeast–E. coli shuttle BAC/cosmid vector when the captured DNA must leave yeast	438
+yeast-homologous-recombination-tar-cloning	16	Use multi-host capture vectors when direct capture and downstream heterologous expression are both goals	458
+yeast-homologous-recombination-tar-cloning	17	Assemble an entire multi-gene pathway in one yeast transformation	478
+yeast-homologous-recombination-tar-cloning	18	Assemble and integrate the pathway into the yeast chromosome in the same design	498
+yeast-homologous-recombination-tar-cloning	19	Use orthogonal synthetic linkers when native overlaps are repeated across modular parts	518
+yeast-homologous-recombination-tar-cloning	20	Use hierarchical or iterative yeast assembly when one-pot complexity becomes the dominant risk	538
+yeast-homologous-recombination-tar-cloning	21	Use an HR-favoring or NHEJ-deficient host when the chosen yeast species repairs breaks mainly by end joining	558
+yeast-homologous-recombination-tar-cloning	22	Use counterselection against vector self-circularization in gap-repair/TAR workflows	578
+yeast-homologous-recombination-tar-cloning	23	Encode small edits during yeast assembly instead of mutating the finished large construct later	598
+yeast-homologous-recombination-tar-cloning	24	Keep large captured DNA at low copy when recombination/rearrangement risk is high	618

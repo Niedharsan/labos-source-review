@@ -1,0 +1,37 @@
+Model turn,Event,Action or resource,Input tokens,Output tokens,Provider seconds,Evidence
+1,model,response,12115,95,6.648,
+1,ask_user,ask_user,,,,Clarified species and expression context
+2,model,response,12455,271,11.121,
+2,describe_tools,describe_tools,,,,
+3,model,response,13845,64,3.095,
+3,execute_resource,search_library,,,,il6 | 0 hits | 
+3,execute_resource,search_library,,,,mTurquoise | 1 hits | B
+3,execute_resource,search_library,,,,pCS2 | 0 hits | 
+3,execute_resource,search_library,,,,"P2A | 3 hits | A, B, C"
+4,model,response,16100,106,5.421,
+4,execute_resource,get_sequence,,,,Candidate A
+4,execute_resource,get_features,,,,Candidate A
+4,execute_resource,ncbi_search,,,,
+4,describe_tools,describe_tools,,,,
+5,model,response,26960,52,3.287,
+5,execute_resource,ncbi_fetch,,,,
+5,describe_tools,describe_tools,,,,
+6,model,response,30703,286,12.892,
+6,execute_resource,restriction_map,,,,
+6,execute_resource,restriction_map,,,,
+6,execute_resource,extract_sequence,,,,
+7,model,response,41541,293,13.327,
+7,execute_resource,workspace_write,,,,
+7,execute_resource,workspace_write,,,,
+8,model,response,47018,516,18.353,
+8,execute_resource,run_code,,,,
+9,model,response,49524,560,20.542,
+9,execute_resource,run_code,,,,
+10,model,response,51332,852,25.386,
+10,execute_resource,primer_thermodynamics,,,,
+10,execute_resource,primer_thermodynamics,,,,
+10,execute_resource,run_code,,,,
+11,model,response,54724,851,25.162,
+11,execute_resource,run_code,,,,
+12,model,response,56899,1562,42.921,
+12,submit_answer,submit_answer,,,,Accepted computational design

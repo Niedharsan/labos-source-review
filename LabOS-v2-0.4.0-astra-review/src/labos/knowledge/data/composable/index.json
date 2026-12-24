@@ -1,0 +1,74 @@
+[
+  {
+    "id": "skill.molecular-core",
+    "description": "Exact molecular evidence and biological interpretation",
+    "file": "molecular-core.md",
+    "sha256": "31a5b75cc5a75b1d6b045dfb4d1c0c009d06b50e2f7e0fe27dc4cb6131812df4"
+  },
+  {
+    "id": "skill.cloning-core",
+    "description": "Construct architecture and cloning choices",
+    "file": "cloning-core.md",
+    "sha256": "4d18e5a5029eb592de2a6a8f2e9ca551be028802f016a74d71ea8b281c25e266"
+  },
+  {
+    "id": "skill.restriction-cloning",
+    "description": "Restriction sites, ends and engineered primer tails",
+    "file": "restriction-cloning.md",
+    "sha256": "652795e0588fad69d24f534c1408320d00407910a18b24ebc3d7fe0fb6fa46b7"
+  },
+  {
+    "id": "skill.seamless-cloning",
+    "description": "Gibson, HiFi and In-Fusion homology geometry",
+    "file": "seamless-cloning.md",
+    "sha256": "049c94643aa1702170b22aa478595dde74f0f668da756d1147700740d7642214"
+  },
+  {
+    "id": "skill.gateway",
+    "description": "Gateway and MultiSite att-site roles",
+    "file": "gateway.md",
+    "sha256": "2da8c02de18ff7c22e2873756a1efeae5bc344a6ec0a7500f60026068b6f9c36"
+  },
+  {
+    "id": "skill.golden-gate",
+    "description": "Type IIS restriction/ligation and MoClo parts",
+    "file": "golden-gate.md",
+    "sha256": "73c1b68ed8d37dbf0ba03949438b087a6ec482f9ce6f94a43125fa50f9e3948a"
+  },
+  {
+    "id": "skill.pcr",
+    "description": "PCR boundaries and complete primer quality",
+    "file": "pcr.md",
+    "sha256": "c462bfcac62f04099c6a75c79b07c5f2c58764f4b4bb05fe9813678271f3a90c"
+  },
+  {
+    "id": "skill.crispr-guide-design",
+    "description": "CRISPR target context and guide evidence",
+    "file": "crispr-guide-design.md",
+    "sha256": "db71f7a01e489ee403803af0952f1eed27e8ffc6af294ce250de0bc3a1c67bcc"
+  },
+  {
+    "id": "skill.knockout",
+    "description": "Knockout, deletion and transcript escape",
+    "file": "knockout.md",
+    "sha256": "4d7c79f42c8f5bad5f22658bd3d7ef2153714e5e0a5a91dc7c32a811b38f4bb4"
+  },
+  {
+    "id": "skill.knockin",
+    "description": "Insertion architecture, donor and edited allele",
+    "file": "knockin.md",
+    "sha256": "8b27c3c167051f3461526c94ace722cc3ad8f5d0935b430d2e294566c67d8b94"
+  },
+  {
+    "id": "skill.zebrafish-transgenesis",
+    "description": "Zebrafish expression modality and Tol2 boundaries",
+    "file": "zebrafish-transgenesis.md",
+    "sha256": "2116de13d1b438cd524c185df351e976422c1d7fa1366e70c7489b67b43aca58"
+  },
+  {
+    "id": "skill.ivt",
+    "description": "In-vitro transcription templates and injected RNA",
+    "file": "ivt.md",
+    "sha256": "63a6883c512e48ccef3f2b579c5bc4a8d651e5d730d76267990030c0d58ebe4c"
+  }
+]
