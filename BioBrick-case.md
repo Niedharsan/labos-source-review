@@ -1,4 +1,8 @@
-# BioBrick / 3A assembly · Specialist knowledge in a v2 assessment
+# BioBrick registry evidence assessment
+
+**Question:** Does RFC10 compatibility alone establish that a registry entry has the correct sequence and a characterised biological function?
+
+The model was asked to critique that assumption using retrieved references. The task involved no construct design or simulation.
 
 **Outcome:** LabOS accepted a conditional assessment of a cloning method. The model distinguished compatibility with an assembly standard from evidence that the biological parts would function as intended. It identified missing sequence and stock-validation evidence, leaving final construct correctness unresolved.
 
