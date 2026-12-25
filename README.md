@@ -14,7 +14,7 @@ The AI interprets the request first. It can call `list_skills` to see available 
 
 ### Cloning design example
 
-In the [IL6 design](IL6-case.md), LabOS executed tools 19 times and loaded zero specialist skills. The [execution trace](IL6-trace.csv) records its actions. The archived runs reviewed so far leave open whether LabOS independently consulted a specialist skill during a completed cloning design.
+In the [IL6 design](IL6-case.md), LabOS executed tools 19 times and loaded zero specialist skills. The [execution trace](IL6-trace.csv) records its actions.
 
 [Architecture and installation](LabOS-v2-0.4.0-astra-review/README.md) · [Application source](LabOS-v2-0.4.0-astra-review/src/labos/) · [Tool implementations](LabOS-v2-0.4.0-astra-review/src/labos/toolbox/) · [Prediction models](Prediction-models.md)
 
@@ -83,7 +83,3 @@ The CSV is an event summary derived from trace.json. Each model row gives provid
 [Benchmark scripts](LabOS-v2-0.4.0-astra-review/scripts/)
 
 The historical scripts expect a configured provider and operator-supplied inputs. Phase 4 uses a separate benchmark suite. Run scripts from the application directory. Local experiments can generate private traces.
-
-### Separate benchmark on evidence assessment
-
-The [BioBrick registry assessment](BioBrick-case.md) asked whether standards compliance alone justified trusting a registry entry. The prompt explicitly required reference retrieval. The task involved no construct design or simulation.
