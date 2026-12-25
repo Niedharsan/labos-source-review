@@ -12,7 +12,10 @@ LabOS interprets an experimental request and decides which of its **47 tools** a
 
 The AI interprets the request first. It can call `list_skills` to see available descriptions and `load_skill` to read a document it chooses. It can also execute tools directly. The knowledge library includes **860 observations** drawn from literature and protocols, indexed separately from the 48 skills.
 
-For example, the [IL6 case study](IL6-case.md) requested restriction cloning. The AI executed tools 19 times and loaded zero skills. The [execution trace](IL6-trace.csv) shows which actions it took. The run demonstrates tool use and design revision, while the effect of consulting the skills remains unmeasured.
+### Two recorded runs
+
+- [BioBrick / 3A assessment](BioBrick-case.md) — An earlier v2 model retrieved the full method skill and cited it in a rejected draft. Its accepted assessment cited four excerpts from two specialist observations.
+- [IL6 design](IL6-case.md) — The model executed tools 19 times and loaded zero skills. The [execution trace](IL6-trace.csv) records its actions.
 
 [Architecture and installation](LabOS-v2-0.4.0-astra-review/README.md) · [Application source](LabOS-v2-0.4.0-astra-review/src/labos/) · [Tool implementations](LabOS-v2-0.4.0-astra-review/src/labos/toolbox/) · [Prediction models](Prediction-models.md)
 
